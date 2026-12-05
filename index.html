@@ -330,6 +330,7 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
 <style>
 .gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 .gate[hidden]{display:none}
+html:not(.admin) .tab[data-v=roster]{display:none}
 .gate form{width:min(380px,100%);display:grid;gap:14px;padding:28px;background:var(--p);border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .gate .gb{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .gate .gb img{width:52px;height:52px}
@@ -615,9 +616,10 @@ function render() {
 }
 
 /* ---------- navigation ---------- */
+let ADMIN = false;   /* true only when signed in as the admin login */
 const VIEWS = ['overview', 'planner', 'log', 'absences', 'duties', 'roster'];
 function show(v) {
-  if (!VIEWS.includes(v)) v = 'overview';
+  if (!VIEWS.includes(v) || (v === 'roster' && !ADMIN)) v = 'overview';
   UI.view = v;
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('on', x === v));
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
@@ -830,6 +832,7 @@ show(location.hash.slice(1) || 'overview');
 const setConn = (txt, c) => { $('conn').textContent = txt; $('conn').className = c; $('tick-on').textContent = '● ' + txt; $('tick-on').style.color = c === 'ok' ? 'var(--ok)' : c === 'bad' ? 'var(--bad)' : 'var(--warn)'; };
 const timer = setTimeout(() => { if (!loaded.has('people')) setConn('NO LINK', 'bad'); }, 10000);
 const LOGIN_DOMAIN = 'boreas.app';   /* username "boreas" signs in as boreas@boreas.app */
+const ADMIN_EMAIL = 'admin@boreas.app';   /* username "admin": sees NR Management and the backup tools */
 let subs = [];
 /* Firestore refuses a list inside a list (offs/leave and MA entries are lists of lists): store those fields as JSON text; parse() reads both */
 const fsSafe = (d) => { const o = {}; Object.entries(d || {}).forEach(([k, v]) => { o[k] = Array.isArray(v) && v.some(Array.isArray) ? JSON.stringify(v) : v === undefined ? null : v; }); return o; };
@@ -845,7 +848,7 @@ const listen = (db) => {
       S[k] = snap.docs.filter((d) => d.exists).map((d) => ({id: d.id, ...d.data()}));
       if (k === 'people') { clearTimeout(timer); setConn(snap.empty ? 'NO RECORDS' : 'LIVE', snap.empty ? 'warn' : 'ok'); }
       loaded.add(k); render();
-      if (loaded.has('people') && !S.people.length) { $('headline').textContent = 'No records yet. Open NR Management and load your data.'; $('x-imp').hidden = false; }
+      if (loaded.has('people') && !S.people.length) { $('headline').textContent = ADMIN ? 'No records yet. Open NR Management and load your data.' : 'No records yet. Ask your admin to load the data.'; if (ADMIN) $('x-imp').hidden = false; }
     }, (e) => { setConn(e && e.code === 'permission-denied' ? 'NO ACCESS' : 'LINK LOST', 'bad'); if (e && e.code === 'permission-denied') $('headline').textContent = 'This account isn’t allowed to see the records.'; }));
   });
 };
@@ -871,6 +874,10 @@ if (typeof firebase === 'undefined' || typeof FIREBASE_CONFIG === 'undefined' ||
   $('signout').addEventListener('click', () => auth.signOut());
   auth.onAuthStateChanged((user) => {
     subs.forEach((f) => f()); subs = []; DB = null;
+    ADMIN = !!user && (user.email || '').toLowerCase() === ADMIN_EMAIL;
+    document.documentElement.classList.toggle('admin', ADMIN);
+    $('signout').textContent = ADMIN ? 'Sign out · Admin' : 'Sign out';
+    if (!ADMIN && UI.view === 'roster') show('overview');
     $('gate').hidden = !!user; $('signout').hidden = !user;
     if (user) { $('lg-msg').textContent = ''; setConn('CONNECTING', 'warn'); listen(fdb); }
     else { clearTimeout(timer); setConn('SIGNED OUT', 'warn'); Object.keys(S).forEach((k) => { S[k] = []; }); loaded.clear(); setTimeout(() => $('lg-user').focus(), 50); }
