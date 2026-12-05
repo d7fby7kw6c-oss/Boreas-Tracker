@@ -817,7 +817,7 @@ $('x-run').addEventListener('click', async () => {
   try {
     for (let i = 0; i < ops.length; i += 400) {
       const batch = DB.batch();
-      ops.slice(i, i + 400).forEach(([op, k, id, d]) => { const ref = DB.doc('data/boreas/' + k + '/' + id); if (op === 'del') batch.delete(ref); else batch.set(ref, d); });
+      ops.slice(i, i + 400).forEach(([op, k, id, d]) => { const path = 'data/boreas/' + k + '/' + id; if (op === 'del') batch.delete(path); else batch.set(path, d); });
       await batch.commit();
     }
     $('x-text').value = ''; $('x-file').value = ''; $('x-imp').hidden = true; flash('x-msg', true, 'Loaded. Everything is up to date.');
@@ -831,8 +831,15 @@ const setConn = (txt, c) => { $('conn').textContent = txt; $('conn').className =
 const timer = setTimeout(() => { if (!loaded.has('people')) setConn('NO LINK', 'bad'); }, 10000);
 const LOGIN_DOMAIN = 'boreas.app';   /* username "boreas" signs in as boreas@boreas.app */
 let subs = [];
+/* Firestore refuses a list inside a list (offs/leave and MA entries are lists of lists): store those fields as JSON text; parse() reads both */
+const fsSafe = (d) => { const o = {}; Object.entries(d || {}).forEach(([k, v]) => { o[k] = Array.isArray(v) && v.some(Array.isArray) ? JSON.stringify(v) : v === undefined ? null : v; }); return o; };
+const wrap = (f) => ({
+  collection: (p) => f.collection(p),
+  doc: (p) => { const r = f.doc(p); return {set: (d) => r.set(fsSafe(d)), update: (d) => r.update(fsSafe(d)), delete: () => r.delete()}; },
+  batch: () => { const b = f.batch(); return {set: (p, d) => b.set(f.doc(p), fsSafe(d)), delete: (p) => b.delete(f.doc(p)), commit: () => b.commit()}; },
+});
 const listen = (db) => {
-  DB = db;
+  DB = wrap(db);
   Object.keys(S).forEach((k) => {
     subs.push(db.collection('data/boreas/' + k).onSnapshot((snap) => {
       S[k] = snap.docs.filter((d) => d.exists).map((d) => ({id: d.id, ...d.data()}));
