@@ -12,8 +12,8 @@
    PICTURE: the "currency runway": every soldier as a bar of days left, sorted to the edge of lapse.
    COLOUR and TYPE: near-black #05070c, gold #d4af37 (brand), cyan #22d3ee (live), mint ok, amber warn, red lapse; JetBrains Mono for data, Space Grotesk for names.
    LAYOUT: status bar, section tabs, three-column console (readiness | runway | alert stream), full roster below, ticker at foot. */
-:root{color-scheme:dark;--topbg:rgba(5,7,12,.92);--tickbg:rgba(5,7,12,.95);--inbg:#070a10;--cellbg:#080b11;--grid:rgba(94,234,212,.025);--row:rgba(94,234,212,.06);--cell:rgba(94,234,212,.08);--trk:rgba(94,234,212,.05);--trk2:rgba(94,234,212,.14);--onink:#03130f;--glow:0 0 10px currentColor;--bg:#05070c;--p:#0a0e15;--p2:#0e141d;--line:rgba(94,234,212,.13);--gl:rgba(212,175,55,.28);--ink:#e3e9ef;--mute:#7c8896;--dim:#4d5966;--gold:#d4af37;--cyan:#22d3ee;--ok:#5eead4;--warn:#f5a524;--soon:#f2c94c;--urg:#ff6a2b;--bad:#f05252;--alt:rgba(34,211,238,.1);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
-:root[data-mode=light]{color-scheme:light;--topbg:rgba(244,247,250,.92);--tickbg:rgba(255,255,255,.96);--inbg:#fff;--cellbg:#fff;--grid:rgba(15,80,90,.05);--row:rgba(15,80,90,.08);--cell:rgba(15,80,90,.1);--trk:rgba(15,80,90,.05);--trk2:rgba(15,80,90,.14);--onink:#fff;--glow:none;--bg:#eef2f5;--p:#fff;--p2:#fbfcfd;--line:rgba(15,80,90,.16);--gl:rgba(168,134,30,.35);--ink:#0e1621;--mute:#566271;--dim:#7d8896;--gold:#a8861e;--cyan:#0e8fae;--ok:#0f9b8e;--warn:#c27803;--soon:#a77d00;--urg:#e0520f;--bad:#d92d2d;--alt:rgba(14,143,174,.08)}
+:root{color-scheme:dark;--topbg:rgba(5,7,12,.92);--tickbg:rgba(5,7,12,.95);--inbg:#070a10;--cellbg:#080b11;--grid:rgba(94,234,212,.025);--row:rgba(94,234,212,.06);--cell:rgba(94,234,212,.08);--trk:rgba(94,234,212,.05);--trk2:rgba(94,234,212,.14);--onink:#03130f;--glow:0 0 10px currentColor;--bg:#05070c;--p:#0a0e15;--p2:#0e141d;--line:rgba(94,234,212,.13);--gl:rgba(212,175,55,.28);--ink:#e3e9ef;--mute:#7c8896;--dim:#4d5966;--gold:#d4af37;--cyan:#22d3ee;--ok:#5eead4;--warn:#f5a524;--soon:#f2c94c;--urg:#ff6a2b;--bad:#f05252;--alt:rgba(34,211,238,.1);--oth:#b197fc;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
+:root[data-mode=light]{color-scheme:light;--topbg:rgba(244,247,250,.92);--tickbg:rgba(255,255,255,.96);--inbg:#fff;--cellbg:#fff;--grid:rgba(15,80,90,.05);--row:rgba(15,80,90,.08);--cell:rgba(15,80,90,.1);--trk:rgba(15,80,90,.05);--trk2:rgba(15,80,90,.14);--onink:#fff;--glow:none;--bg:#eef2f5;--p:#fff;--p2:#fbfcfd;--line:rgba(15,80,90,.16);--gl:rgba(168,134,30,.35);--ink:#0e1621;--mute:#566271;--dim:#7d8896;--gold:#a8861e;--cyan:#0e8fae;--ok:#0f9b8e;--warn:#c27803;--soon:#a77d00;--urg:#e0520f;--bad:#d92d2d;--alt:rgba(14,143,174,.08);--oth:#7048e8}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg)}
 body{margin:0;color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
@@ -39,7 +39,7 @@ td{padding:8px 10px;border-bottom:1px solid var(--row);vertical-align:top}
 td.n{font-family:var(--mono);font-size:13px;white-space:nowrap}
 tr.grp td{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--gold);text-transform:uppercase;padding-top:16px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;box-shadow:0 0 8px currentColor;background:currentColor}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.soon{color:var(--soon)}.urg{color:var(--urg)}.bad{color:var(--bad)}.mut{color:var(--dim)}.gold{color:var(--gold)}.cyan{color:var(--cyan)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.soon{color:var(--soon)}.urg{color:var(--urg)}.bad{color:var(--bad)}.mut{color:var(--dim)}.gold{color:var(--gold)}.cyan{color:var(--cyan)}.oth{color:var(--oth)}
 .chip{display:inline-block;font:500 11px/1 var(--mono);padding:3px 6px;border-radius:3px;margin:1px 4px 1px 0;border:1px solid rgba(245,165,36,.35);color:var(--warn);white-space:nowrap}
 .chip.i{border-color:var(--line);color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -88,8 +88,10 @@ tr.grp td{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--gold);tex
     <button class="tab" role="tab" data-v="planner">Planner</button>
     <button class="tab" role="tab" data-v="log">Log HA</button>
     <button class="tab" role="tab" data-v="absences">Offs · Leave · MA</button>
+    <button class="tab" role="tab" data-v="others">Others</button>
     <button class="tab" role="tab" data-v="duties">Duties</button>
     <button class="tab" role="tab" data-v="roster">NR Management</button>
+    <button class="tab" role="tab" data-v="conducts">HA Conducts</button>
     <button class="btn sm" id="signout" type="button" hidden style="margin-left:auto;flex:none;align-self:center">Sign out</button>
   </nav>
 </header>
@@ -122,6 +124,14 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
 .rr .d{font:700 13px/1 var(--mono);text-align:right}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 18px 16px;font:500 11px/1 var(--mono);color:var(--mute);border-top:1px solid var(--line)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* planner key: each item its own chip so they don't run together */
+.legend.keys{gap:8px;align-items:center}
+.legend.keys span{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--p2);color:var(--mute);line-height:1.2;white-space:nowrap}
+.legend.keys b{font-weight:700}
+.legend.keys .sw{width:14px;height:12px;margin:0;border-radius:2px}
+.legend.keys .sw.sh{background:var(--trk2)}
+.legend.keys .sw.rb{box-shadow:inset 0 0 0 2px var(--bad)}
+.legend.keys em{font-style:normal;color:var(--dim);margin-left:4px}
 .alert{padding:12px 14px;border-bottom:1px solid var(--row);border-left:2px solid var(--warn)}
 .alert.x{border-left-color:var(--bad)}.alert.s{border-left-color:var(--soon)}.alert.u{border-left-color:var(--urg);background:color-mix(in srgb,var(--urg) 7%,transparent)}.alert.s .need{color:var(--soon)}.alert.u .need{color:var(--urg)}
 .alert.u .tag.u{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--urg) 25%,transparent)}}
@@ -143,7 +153,7 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
     </div>
 
     <div class="panel" id="runway-panel">
-      <div class="hero"><h1 id="headline">Loading currency picture…</h1><p id="subline">Days of currency left for every soldier, as of today.</p></div>
+      <div class="hero" id="hero"><h1 id="headline">Loading currency picture…</h1><p id="subline">Days of currency left for every soldier, as of today.</p></div>
       <div class="rw-tools" role="group" aria-label="Show unit">
         <button class="btn sm" data-ru="" aria-pressed="true">All</button>
         <button class="btn sm" data-ru="Coy HQ" aria-pressed="false">Coy HQ</button>
@@ -158,7 +168,6 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
     <div class="panel stream" id="stream">
       <div class="ph"><h3>Needs HA soon</h3><span class="tag w" id="stream-n">—</span></div>
       <div class="body" id="stream-body"></div>
-      <p class="note" style="padding:10px 14px">Open slots from tomorrow, skipping weekends (Sun PM last), public holidays, no-HA days, offs, leave, MAs and duty blocks.</p>
     </div>
   </div>
 
@@ -180,7 +189,7 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
 .grid .x{background:rgba(255,255,255,.035)}
 .grid td.alt{background-color:var(--alt)}
 .grid .ha{background:rgba(94,234,212,.22);color:var(--ok);font-weight:700}
-.grid .ab{color:var(--bad)}.grid .bl{color:var(--warn)}
+.grid .ab{color:var(--bad)}.grid .bl{color:var(--warn)}.grid .ot{color:var(--oth)}
 .grid .ex{box-shadow:inset 0 0 0 2px var(--bad)}
 .grid tr.u td{color:var(--gold);letter-spacing:.14em;text-align:left;background:var(--cellbg)}
 /* planner: own scroll box so the date rows stay pinned while scrolling names */
@@ -190,16 +199,22 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
 .grid thead th.x{background:linear-gradient(rgba(127,127,127,.08),rgba(127,127,127,.08)),var(--cellbg)}
 .grid thead th.alt{background:linear-gradient(var(--alt),var(--alt)),var(--cellbg)}
 .grid thead .nm{z-index:3;vertical-align:bottom}
+/* HA conduct days: gold date header with a diamond, gold AM / PM label, gold tint down that slot */
+.grid thead th.cd{background:var(--gold);color:var(--onink);font-weight:700}
+.grid thead th.cds{background:linear-gradient(color-mix(in srgb,var(--gold) 34%,transparent),color-mix(in srgb,var(--gold) 34%,transparent)),var(--cellbg);color:var(--gold);font-weight:700}
+.grid td.cdc:not(.ha){background-color:color-mix(in srgb,var(--gold) 13%,transparent)}
+.grid td.cdc{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--gold) 55%,transparent),inset -1px 0 0 color-mix(in srgb,var(--gold) 55%,transparent)}
+.grid td.cdc.ex{box-shadow:inset 0 0 0 2px var(--bad)}
 </style>
 <section class="view" id="v-planner" aria-label="Planner">
   <div class="panel">
     <div class="ph"><h3>Availability planner</h3><span class="tag m">REMINDERS ONLY</span></div>
     <div class="row" style="padding:12px 14px">
-      <label class="f">Start<input type="date" id="p-start"></label>
+      <label class="f">Start<input type="text" id="p-start" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
       <label class="f">Days<select id="p-days"><option>7</option><option selected>14</option><option>21</option></select></label>
       <label class="f">Show<select id="p-unit"><option value="">Whole company</option><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></label>
     </div>
-    <div class="legend" style="border:0;padding-top:0"><span><b class="ok">HA logged</b></span><span><b class="bad">Off / Leave</b></span><span><b class="warn">MA</b> appointment</span><span><b class="warn">xGD</b> morning after GD</span><span><b class="warn">DOO / DOS</b></span><span>Shaded: weekend or no-HA</span><span><b class="bad">Red box</b> last day current</span><span>Click a date to log it</span></div>
+    <div class="legend keys" style="border:0;padding-top:0"><span><b class="ok">HA logged</b></span><span><b class="bad">Off · Leave</b>away</span><span><b class="warn">MA</b>appointment</span><span><b class="oth">Course</b>other activity</span><span><b class="warn">DOO · DOS</b>on duty</span><span><b class="warn">xGD · xDOO</b>morning after duty</span><span><b class="gold">◆</b>HA conduct</span><span><i class="sw sh"></i>weekend / no-HA</span><span><i class="sw rb"></i>last day current</span><em>Click a date to log HA</em></div>
     <div class="scroll" id="plan-grid" style="padding:0 14px 16px"></div>
   </div>
 </section>
@@ -246,7 +261,7 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
       <div class="ph"><h3>GD · DOO · DOS</h3><span class="tag m">TICK, THEN SAVE</span></div>
       <p class="note" style="padding:10px 14px 0">GD: that day free, next morning blocked. DOO / DOS: that day AM + PM and next morning blocked.</p>
       <div class="row" style="padding:12px 14px">
-        <label class="f">Date<input type="date" id="d-date"></label>
+        <label class="f">Date<input type="text" id="d-date" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
         <label class="f">Duty<select id="d-type"><option>GD</option><option>DOO</option><option>DOS</option></select></label>
         <button class="btn pri" id="d-save">Save</button>
         <span class="msg" id="d-msg" role="status"></span>
@@ -261,7 +276,7 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
       <div class="panel" style="margin-top:14px">
         <div class="ph"><h3>No-HA days</h3><span class="tag m">UNIT-WIDE</span></div>
         <div class="row" style="padding:12px 14px">
-          <label class="f">Date<input type="date" id="n-date"></label>
+          <label class="f">Date<input type="text" id="n-date" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
           <label class="f">Slot<select id="n-slot"><option value="FULL">Whole day</option><option>AM</option><option>PM</option></select></label>
           <label class="f">Note<input type="text" id="n-note" maxlength="60" placeholder="Public holiday"></label>
           <button class="btn pri" id="n-add">Add</button>
@@ -297,7 +312,7 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
       <div class="ph"><h3>Medical appointments</h3><span class="tag m">&lt;1200 = AM</span></div>
       <div class="row" style="padding:12px 14px">
         <div class="f" style="flex:1 1 260px"><label for="m-who-q">Person</label><div class="combo"><input type="search" id="m-who-q" name="m-who-lookup-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="m-who-list" autocomplete="off" spellcheck="false" placeholder="Search…" data-1p-ignore data-lpignore="true" data-form-type="other"><ul id="m-who-list" role="listbox" hidden></ul><input type="hidden" id="m-who"></div></div>
-        <label class="f">Date (blank = TBC)<input type="date" id="m-date"></label>
+        <label class="f">Date (blank = TBC)<input type="text" id="m-date" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
         <label class="f">Time<input type="text" id="m-time" inputmode="numeric" maxlength="4" placeholder="0930" style="width:7em"></label>
         <button class="btn pri" id="m-add">Add</button>
         <span class="msg" id="m-msg" role="status"></span>
@@ -305,6 +320,27 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
       <div class="ph" style="border-top:1px solid var(--line);flex-wrap:wrap"><h3>Upcoming</h3><input type="search" id="m-find" name="m-find-lookup-search" placeholder="Search name…" aria-label="Search by name" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" style="width:12em"></div>
       <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Name</th><th></th></tr></thead><tbody id="m-list"></tbody></table></div>
     </div>
+  </div>
+</section>
+
+<section class="view" id="v-others" aria-label="Other activities">
+  <div class="panel">
+    <div class="ph"><h3>Other activities</h3></div>
+    <div class="row" style="padding:12px 14px">
+      <div class="f" style="flex:1 1 260px"><label for="o-who-q">Person</label><div class="combo"><input type="search" id="o-who-q" name="o-who-lookup-search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="o-who-list" autocomplete="off" spellcheck="false" placeholder="Search…" data-1p-ignore data-lpignore="true" data-form-type="other"><ul id="o-who-list" role="listbox" hidden></ul><input type="hidden" id="o-who"></div></div>
+      <label class="f" style="flex:1 1 220px">Activity<input type="text" id="o-name" maxlength="40" placeholder="e.g. Course" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"></label>
+    </div>
+    <div class="row" style="padding:0 14px 12px">
+      <label class="f">From<input type="text" id="o-from" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" style="width:9.5em"></label>
+      <label class="f">From slot<select id="o-fs"><option>AM</option><option>PM</option></select></label>
+      <label class="f">To<input type="text" id="o-to" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" style="width:9.5em"></label>
+      <label class="f">To slot<select id="o-ts"><option>PM</option><option>AM</option></select></label>
+      <button class="btn pri" id="o-add">Add</button>
+      <button class="btn" id="o-cancel" hidden>Cancel</button>
+      <span class="msg" id="o-msg" role="status"></span>
+    </div>
+    <div class="ph" style="border-top:1px solid var(--line);flex-wrap:wrap"><h3>Upcoming</h3><div class="row" style="align-items:center"><input type="search" id="o-find" name="o-find-lookup-search" placeholder="Search name or activity…" aria-label="Search by name or activity" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" style="width:14em"><select id="o-unit" aria-label="Unit"><option value="">Whole company</option><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></div></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Activity</th><th>Name</th><th></th></tr></thead><tbody id="o-list"></tbody></table></div>
   </div>
 </section>
 
@@ -325,12 +361,28 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
     </div></div>
   </div>
 </section>
+
+<section class="view" id="v-conducts" aria-label="HA conducts">
+  <div class="panel">
+    <div class="ph"><h3>HA conducts</h3><span class="tag m">SHOWN IN GOLD ON THE PLANNER</span></div>
+    <div class="row" style="padding:12px 14px">
+      <label class="f">Date<input type="text" id="c-date" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
+      <label class="f">Slot<select id="c-slot"><option value="AM">AM</option><option value="PM">PM</option><option value="FULL">AM + PM</option></select></label>
+      <label class="f" style="flex:1 1 220px">Note (optional)<input type="text" id="c-note" maxlength="50" placeholder="e.g. Route march" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other"></label>
+      <button class="btn pri" id="c-add">Add</button>
+      <button class="btn" id="c-cancel" hidden>Cancel</button>
+      <span class="msg" id="c-msg" role="status"></span>
+    </div>
+    <div class="ph" style="border-top:1px solid var(--line)"><h3>Upcoming</h3></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Slot</th><th>Note</th><th></th></tr></thead><tbody id="c-list"></tbody></table></div>
+  </div>
+</section>
 </main>
 
 <style>
 .gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 .gate[hidden]{display:none}
-html:not(.admin) .tab[data-v=roster]{display:none}
+html:not(.admin) .tab[data-v=roster],html:not(.admin) .tab[data-v=conducts]{display:none}
 .gate form{width:min(380px,100%);display:grid;gap:14px;padding:28px;background:var(--p);border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .gate .gb{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .gate .gb img{width:52px;height:52px}
@@ -368,9 +420,9 @@ html:not(.admin) .tab[data-v=roster]{display:none}
 <script>
 {
 const TZ = 'Asia/Singapore';
-const S = {people: [], halog: [], absences: [], appts: [], duties: [], nohadays: [], settings: []};
+const S = {people: [], halog: [], absences: [], appts: [], others: [], duties: [], nohadays: [], conducts: [], settings: []};
 const loaded = new Set();
-const UI = {view: 'overview', ru: '', logDate: null, pending: {}, dpend: {}, canWrite: true, absEdit: null};
+const UI = {view: 'overview', ru: '', logDate: null, pending: {}, dpend: {}, canWrite: true, absEdit: null, othEdit: null};
 const UNITS = ['Coy HQ', 'Platoon 1', 'Platoon 2', 'Platoon 3'];
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -425,17 +477,20 @@ function statuses() {
   });
 }
 function ctx() {
-  const abs = {}, ma = {}, duty = {}, nh = {};
+  const abs = {}, ma = {}, oth = {}, duty = {}, nh = {};
   S.absences.forEach((r) => { abs[r.id] = parse(r.items, []) || []; });
+  S.others.forEach((r) => { oth[r.id] = parse(r.items, []) || []; });
   S.appts.forEach((r) => { ma[r.id] = parse(r.items, []) || []; });
   S.duties.forEach((r) => { duty[r.id] = {GD: parse(r.GD, []) || [], DOO: parse(r.DOO, []) || [], DOS: parse(r.DOS, []) || []}; });
   S.nohadays.forEach((r) => { nh[r.id] = {slot: r.slot, note: r.note || ''}; });
-  return {abs, ma, duty, nh};
+  const cd = {}; S.conducts.forEach((r) => { cd[r.id] = {slot: r.slot, note: r.note || ''}; });
+  return {abs, ma, oth, duty, nh, cd};
 }
 const sk = (d, s) => d + (s === 'AM' ? '0' : '1');
 function reasons(pid, d, cx) {
   const r = {AM: [], PM: []};
   (cx.abs[pid] || []).forEach(([f, fs, to, ts, k]) => ['AM', 'PM'].forEach((s) => { const x = sk(d, s); if (x >= sk(f, fs) && x <= sk(to, ts)) r[s].push(k === 'L' ? 'Leave' : 'Off'); }));
+  (cx.oth[pid] || []).forEach(([f, fs, to, ts, nm]) => ['AM', 'PM'].forEach((s) => { const x = sk(d, s); if (x >= sk(f, fs) && x <= sk(to, ts)) r[s].push('O:' + (nm || 'Other')); }));
   (cx.ma[pid] || []).forEach(([md, tm]) => { if (md === d) r[(tm || '') < '1200' ? 'AM' : 'PM'].push('MA ' + tm); });
   const du = cx.duty[d], pv = cx.duty[add(d, -1)];
   if (du) { if (du.DOO.includes(pid)) { r.AM.push('DOO'); r.PM.push('DOO'); } if (du.DOS.includes(pid)) { r.AM.push('DOS'); r.PM.push('DOS'); } }
@@ -457,7 +512,7 @@ function slots(pid, from, to, cx, wantD) {
 }
 const tagsFor = (pid, d, cx) => {
   const r = reasons(pid, d, cx), out = [];
-  ['AM', 'PM'].forEach((s) => { if (closed(d, s, cx)) out.push('No HA ' + s); r[s].forEach((x) => out.push(x.startsWith('MA') ? x : x + ' ' + s)); });
+  ['AM', 'PM'].forEach((s) => { if (closed(d, s, cx)) out.push('No HA ' + s); r[s].forEach((x) => out.push(x.startsWith('MA') ? x : (x.startsWith('O:') ? x.slice(2) : x) + ' ' + s)); });
   if (cx.duty[d]?.GD.includes(pid)) out.push('GD tonight');
   return [...new Set(out)];
 };
@@ -482,12 +537,13 @@ function renderOverview(st) {
   const active = st.filter((r) => r.status !== 'Not rebuilding');
   const outToday = active.filter((r) => tagsFor(r.id, t, cx).some((x) => /^(Off|Leave)/.test(x))).length;
   const maToday = active.filter((r) => (cx.ma[r.id] || []).some(([d]) => d === t)).length;
+  const othToday = active.filter((r) => { const x = reasons(r.id, t, cx); return x.AM.concat(x.PM).some((y) => y.startsWith('O:')); }).length;
   const tw = dow(tm), showAM = tw >= 1 && tw <= 5, showPM = tw !== 6;
   const blockedAM = active.filter((r) => reasons(r.id, tm, cx).AM.length).length;
   const blockedPM = active.filter((r) => reasons(r.id, tm, cx).PM.length).length;
   const nU = st.filter((r) => r.status === 'Expiring' && r.left <= 3).length;
   const rows = [['ok', 'Current', 'more than 7 days left', n('Current')], ['soon', 'Expiring', 'in 4–7 days', n('Expiring') - nU], ['urg', 'Urgent', '3 days or less', nU], ['bad', 'Lapsed', 'needs refresher', n('Lapsed')], ['mut', 'Not rebuilding', 'tracked, no alerts', n('Not rebuilding')],
-    ['cyan', 'Off / leave today', fmt(t), outToday], ['cyan', 'MA today', fmt(t), maToday]];
+    ['cyan', 'Off / leave today', fmt(t), outToday], ['cyan', 'MA today', fmt(t), maToday], ['oth', 'Others today', fmt(t), othToday]];
   if (showAM) rows.push(['gold', 'Unavailable tomorrow AM', fmt(tm), blockedAM]);
   if (showPM) rows.push(['gold', 'Unavailable tomorrow PM', fmt(tm), blockedPM]);
   $('ready-body').innerHTML = rows.map(([c, a, b, v]) => `<div class="rl"><div><span class="dot ${c}"></span>${esc(a)}<small>${esc(b)}</small></div><b class="${c}">${v}</b></div>`).join('');
@@ -495,6 +551,7 @@ function renderOverview(st) {
   const hb = []; if (nU) hb.push(`${nU} urgent (3 days or less)`); if (ex - nU) hb.push(`${ex - nU} expiring in 4–7 days`); if (lap) hb.push(`${lap} lapsed`);
   $('headline').textContent = hb.length ? `${hb.join(', ').replace(/^./, (c) => c.toUpperCase())}. ${n('Current') + ex} of ${st.length} current.` : `All ${n('Current')} active soldiers current.`;
   $('subline').textContent = 'Days of currency left for every soldier on ' + fmt(t) + ', shortest first.';
+  $('hero').style.display = 'none';
   const list = st.filter((r) => !UI.ru || r.unit === UI.ru).filter((r) => r.status !== 'Not rebuilding').sort((a, b) => a.left - b.left || a.p.order - b.p.order);
   $('runway').innerHTML = `<div class="rwh"><span>NAME</span><span class="ax"><span>TODAY</span><span>+7</span><span>+14</span></span><span style="text-align:right">LEFT</span></div>` + list.map((r) => {
     const c = rc(r), w = r.left < 0 ? 100 : Math.max(2, Math.min(100, (r.left + 1) / 15 * 100));
@@ -518,16 +575,20 @@ function renderOverview(st) {
   al.filter((r) => r.status === 'Expiring').forEach((r) => tick.push(`<span>EXPIRING <b>${esc(r.name)}</b> ${esc(fmt(r.until).toUpperCase())}</span>`));
   const du = cx.duty[t]; if (du) { if (du.GD.length) tick.push(`<span>GD TONIGHT <b>${du.GD.length} PAX</b></span>`); du.DOO.forEach((i) => tick.push(`<span>DOO TODAY <b>${esc(byId()[i] ? label(byId()[i]) : i)}</b></span>`)); du.DOS.forEach((i) => tick.push(`<span>DOS TODAY <b>${esc(byId()[i] ? label(byId()[i]) : i)}</b></span>`)); }
   const nm = byId(); Object.entries(cx.ma).forEach(([pid, it]) => it.forEach(([d, tm2]) => { if (d === add(t, 1) && nm[pid]) tick.push(`<span>MA TOMORROW <b>${esc(label(nm[pid]))}</b> ${esc(tm2)}</span>`); }));
+  Object.entries(cx.oth).forEach(([pid, it]) => it.forEach(([f, , , , an]) => { if (f === add(t, 1) && nm[pid]) tick.push(`<span>${esc((an || 'Other').toUpperCase())} TOMORROW <b>${esc(label(nm[pid]))}</b></span>`); }));
+  if (cx.cd[add(t, 1)]) { const c = cx.cd[add(t, 1)]; tick.push(`<span>HA CONDUCT TOMORROW <b>${c.slot === 'FULL' ? 'AM + PM' : esc(c.slot)}</b>${c.note ? ' ' + esc(c.note.toUpperCase()) : ''}</span>`); }
   if (cx.nh[add(t, 1)]) tick.push(`<span>NO HA TOMORROW <b>${esc(cx.nh[add(t, 1)].note || cx.nh[add(t, 1)].slot)}</b></span>`);
   $('tick').innerHTML = tick.length ? tick.join('') : '<span>ALL QUIET · NO EXPIRIES, DUTIES OR MAs FLAGGED</span>';
 }
 function renderPlanner(st) {
   const cx = ctx(), lm = logMap(), t = today();
-  const start = $('p-start').value || t, n = +$('p-days').value, u = $('p-unit').value;
+  const start = UI.planStart || t, n = +$('p-days').value, u = $('p-unit').value;
   const days = Array.from({length: n}, (_, i) => add(start, i));
   const sm = Object.fromEntries(st.map((r) => [r.id, r]));
   const off = (d, s) => closed(d, s, cx) || dow(d) === 6 || (dow(d) === 0 && s === 'AM');
-  let h = '<table class="grid"><thead><tr><th class="nm" rowspan="2">NAME</th>' + days.map((d, i) => `<th colspan="2" class="dh pm${i % 2 ? ' alt' : ''}${d === t ? ' today' : ''}" tabindex="0" role="button" data-go="${d}" aria-label="Log HA for ${esc(fmt(d))}">${esc(fmt(d).toUpperCase())}</th>`).join('') + '</tr><tr>' + days.map((d, i) => ['AM', 'PM'].map((s) => `<th class="${[off(d, s) ? 'x' : '', i % 2 ? 'alt' : '', s === 'PM' ? 'pm' : ''].join(' ').trim()}">${s}</th>`).join('')).join('') + '</tr></thead><tbody>';
+  const cdOn = (d, s) => { const c = cx.cd[d]; return !!c && (c.slot === 'FULL' || c.slot === s); };
+  const cdTxt = (d) => { const c = cx.cd[d]; return c ? 'HA conduct ' + (c.slot === 'FULL' ? 'AM + PM' : c.slot) + (c.note ? ': ' + c.note : '') : ''; };
+  let h = '<table class="grid"><thead><tr><th class="nm" rowspan="2">NAME</th>' + days.map((d, i) => `<th colspan="2" class="dh pm${i % 2 ? ' alt' : ''}${d === t ? ' today' : ''}${cx.cd[d] ? ' cd' : ''}" tabindex="0" role="button" data-go="${d}" aria-label="Log HA for ${esc(fmt(d))}${cx.cd[d] ? ', ' + esc(cdTxt(d)) : ''}"${cx.cd[d] ? ` title="${esc(cdTxt(d))}"` : ''}>${cx.cd[d] ? '◆ ' : ''}${esc(fmt(d).toUpperCase())}</th>`).join('') + '</tr><tr>' + days.map((d, i) => ['AM', 'PM'].map((s) => `<th class="${[off(d, s) ? 'x' : '', i % 2 ? 'alt' : '', s === 'PM' ? 'pm' : '', cdOn(d, s) ? 'cds' : ''].join(' ').trim()}">${s}${cdOn(d, s) ? ' ◆' : ''}</th>`).join('')).join('') + '</tr></thead><tbody>';
   let cu = null;
   people().filter((p) => !u || p.unit === u).forEach((p) => {
     if (p.unit !== cu) { cu = p.unit; h += `<tr class="u"><td class="nm">${esc(cu.toUpperCase())}</td><td colspan="${n * 2}"></td></tr>`; }
@@ -537,15 +598,18 @@ function renderPlanner(st) {
       return ['AM', 'PM'].map((s) => {
         const c = [], b = [];
         if (v === 'D' || (v === 'S' && s === 'AM')) { c.push('ha'); b.push(v); }
-        const ab = rs[s].filter((x) => x === 'Off' || x === 'Leave'), bl = rs[s].filter((x) => x !== 'Off' && x !== 'Leave');
+        const ab = rs[s].filter((x) => x === 'Off' || x === 'Leave'), ot = rs[s].filter((x) => x.startsWith('O:')), bl = rs[s].filter((x) => x !== 'Off' && x !== 'Leave' && !x.startsWith('O:'));
         if (ab.length) { c.push('ab'); b.push(ab[0]); }
+        if (ot.length && !ab.length) { const a = ot[0].slice(2); c.push('ot'); b.push(a.length > 7 ? a.slice(0, 6) + '…' : a); }
         if (bl.length) { c.push('bl'); b.push(bl[0].startsWith('MA') ? 'MA' : bl[0]); }
         if (s === 'PM' && cx.duty[d]?.GD.includes(p.id)) b.push('GD');
         if (off(d, s)) c.push('x');
         if (i % 2) c.push('alt');
         if (s === 'PM') c.push('pm');
         if (r.until === d && s === 'PM') c.push('ex');
-        return `<td class="${c.join(' ')}"${rs[s].length ? ` aria-label="${esc(rs[s].join(', '))}"` : ''}>${esc(b.join(' '))}</td>`;
+        if (cdOn(d, s)) c.push('cdc');
+        const why = rs[s].map((x) => x.startsWith('O:') ? x.slice(2) : x).join(', ');
+        return `<td class="${c.join(' ')}"${why ? ` aria-label="${esc(why)}" title="${esc(why)}"` : ''}>${esc(b.join(' '))}</td>`;
       }).join('');
     }).join('') + '</tr>';
   });
@@ -568,7 +632,7 @@ function renderLog(st) {
   $('log-body').innerHTML = h;
 }
 function renderDuties() {
-  const nm = byId(), d = $('d-date').value || today(), type = $('d-type').value, key = d + '|' + type;
+  const nm = byId(), d = UI.dutyDate || today(), type = $('d-type').value, key = d + '|' + type;
   const saved = (dd, ty) => { const r = S.duties.find((x) => x.id === dd); return r ? (parse(r[ty], []) || []) : []; };
   const pend = UI.dpend[key] || (UI.dpend[key] = new Set(saved(d, type)));
   $('d-pick').innerHTML = UNITS.map((u) => {
@@ -598,6 +662,22 @@ function renderAbsences() {
   ml.sort((a, b) => (a.it[0] || '9') + a.it[1] < (b.it[0] || '9') + b.it[1] ? -1 : 1);
   $('m-list').innerHTML = ml.length ? ml.map(({pid, it, i}) => `<tr><td class="n">${it[0] ? esc(fmt(it[0])) : 'TBC'} · ${esc(it[1])}</td><td>${esc(label(nm[pid]))}</td><td><button class="btn sm" data-mdel="${esc(pid)}" data-i="${i}">Remove</button></td></tr>`).join('') : `<tr><td class="note">${$('m-find').value.trim() ? 'No upcoming MAs for that name.' : 'None from today on.'}</td></tr>`;
 }
+function renderOthers() {
+  const nm = byId(), t = today(), u = $('o-unit').value, w = $('o-find').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = [];
+  S.others.forEach((r) => (parse(r.items, []) || []).forEach((it, i) => {
+    if (it[2] < t || !nm[r.id] || (u && nm[r.id].unit !== u)) return;
+    const x = (label(nm[r.id]) + ' ' + nm[r.id].unit + ' ' + (it[4] || '')).toLowerCase();
+    if (w.every((v) => x.includes(v))) list.push({pid: r.id, it, i});
+  }));
+  list.sort((a, b) => a.it[0] < b.it[0] ? -1 : a.it[0] > b.it[0] ? 1 : nm[a.pid].order - nm[b.pid].order);
+  const none = w.length ? 'Nothing upcoming matches that search.' : 'None from today on.';
+  $('o-list').innerHTML = list.length ? list.map(({pid, it, i}) => `<tr${UI.othEdit && UI.othEdit.pid === pid && UI.othEdit.i === i ? ' style="outline:1px solid var(--gold);outline-offset:-1px"' : ''}><td class="n">${esc(rangeTxt(it))}</td><td class="oth">${esc(it[4] || 'Other')}</td><td>${esc(label(nm[pid]))}</td><td style="white-space:nowrap"><button class="btn sm" data-oedit="${esc(pid)}" data-i="${i}">Edit</button> <button class="btn sm" data-odel="${esc(pid)}" data-i="${i}">Remove</button></td></tr>`).join('') : `<tr><td class="note">${none}</td></tr>`;
+}
+function renderConducts() {
+  const t = today(), l = S.conducts.filter((r) => r.id >= t).sort((a, b) => a.id < b.id ? -1 : 1);
+  $('c-list').innerHTML = l.length ? l.map((r) => `<tr${UI.cdEdit === r.id ? ' style="outline:1px solid var(--gold);outline-offset:-1px"' : ''}><td class="n gold">◆ ${esc(fmt(r.id))}</td><td class="n">${r.slot === 'FULL' ? 'AM + PM' : esc(r.slot)}</td><td>${esc(r.note || '')}</td><td style="white-space:nowrap"><button class="btn sm" data-cedit="${esc(r.id)}">Edit</button> <button class="btn sm" data-cdel="${esc(r.id)}">Remove</button></td></tr>`).join('') : '<tr><td class="note">No conducts from today on.</td></tr>';
+}
 function renderRoster() {
   const g = String(gap());
   document.querySelectorAll('input[name=pair]').forEach((r) => { r.checked = r.value === g; });
@@ -612,14 +692,16 @@ function render() {
   if (UI.view === 'log') renderLog(st);
   if (UI.view === 'duties') renderDuties();
   if (UI.view === 'absences') renderAbsences();
+  if (UI.view === 'others') renderOthers();
   if (UI.view === 'roster') renderRoster();
+  if (UI.view === 'conducts') renderConducts();
 }
 
 /* ---------- navigation ---------- */
 let ADMIN = false;   /* true only when signed in as the admin login */
-const VIEWS = ['overview', 'planner', 'log', 'absences', 'duties', 'roster'];
+const VIEWS = ['overview', 'planner', 'log', 'absences', 'others', 'duties', 'roster', 'conducts'];
 function show(v) {
-  if (!VIEWS.includes(v) || (v === 'roster' && !ADMIN)) v = 'overview';
+  if (!VIEWS.includes(v) || ((v === 'roster' || v === 'conducts') && !ADMIN)) v = 'overview';
   UI.view = v;
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('on', x === v));
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
@@ -637,7 +719,6 @@ $('mode').addEventListener('click', () => setMode(document.documentElement.datas
 /* ---------- clock ---------- */
 const tickClock = () => { $('clock').textContent = new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false}).format(new Date()); };
 tickClock(); setInterval(tickClock, 1000);
-['p-start', 'd-date'].forEach((id) => { $(id).value = today(); });
 
 /* ---------- type-to-search person boxes ---------- */
 function combo(id) {
@@ -668,7 +749,7 @@ function combo(id) {
     if (!hid.value) { const exact = people().find((p) => label(p).toLowerCase() === q.value.trim().toLowerCase()); if (exact) pick(exact); else if (shown.length === 1 && q.value.trim()) pick(shown[0]); }
   }, 120));
 }
-combo('a-who'); combo('m-who');
+combo('a-who'); combo('m-who'); combo('o-who');
 
 /* ---------- writes ---------- */
 let DB = null;
@@ -690,7 +771,9 @@ const items = (coll, pid) => { const r = S[coll].find((x) => x.id === pid); retu
 
 document.querySelectorAll('[data-ru]').forEach((b) => b.addEventListener('click', () => { UI.ru = b.dataset.ru; document.querySelectorAll('[data-ru]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
 $('f-status').addEventListener('change', render);
-['p-start', 'p-days', 'p-unit'].forEach((id) => $(id).addEventListener('change', () => { if (id !== 'p-start' || ($(id).value && $(id).validity.valid)) render(); }));
+['p-days', 'p-unit'].forEach((id) => $(id).addEventListener('change', render));
+$('p-start').addEventListener('input', () => { const v = dmy($('p-start').value); if (v && v !== UI.planStart) { UI.planStart = v; render(); } });
+$('p-start').addEventListener('blur', () => { $('p-start').value = toDMY(UI.planStart || today()); });
 $('plan-grid').addEventListener('click', (e) => { const th = e.target.closest('[data-go]'); if (!th) return; UI.logDate = th.dataset.go; $('l-date').value = toDMY(th.dataset.go); show('log'); });
 $('plan-grid').addEventListener('keydown', (e) => { const th = e.target.closest('[data-go]'); if (th && e.key === 'Enter') th.click(); });
 
@@ -711,23 +794,24 @@ $('l-save').addEventListener('click', async () => {
   if (ok) UI.pending[d] = {};
 });
 
-$('d-date').addEventListener('change', () => { if ($('d-date').validity.valid) { $('d-msg').textContent = ''; render(); } });
+$('d-date').addEventListener('input', () => { const v = dmy($('d-date').value); if (v && v !== UI.dutyDate) { UI.dutyDate = v; $('d-msg').textContent = ''; render(); } });
+$('d-date').addEventListener('blur', () => { $('d-date').value = toDMY(UI.dutyDate || today()); });
 $('d-type').addEventListener('change', () => { $('d-msg').textContent = ''; render(); });
-$('d-pick').addEventListener('change', (e) => { const c = e.target.closest('[data-dp]'); if (!c) return; const key = ($('d-date').value || today()) + '|' + $('d-type').value; const s = UI.dpend[key]; if (c.checked) s.add(c.dataset.dp); else s.delete(c.dataset.dp); });
+$('d-pick').addEventListener('change', (e) => { const c = e.target.closest('[data-dp]'); if (!c) return; const key = (UI.dutyDate || today()) + '|' + $('d-type').value; const s = UI.dpend[key]; if (c.checked) s.add(c.dataset.dp); else s.delete(c.dataset.dp); });
 $('d-save').addEventListener('click', async () => {
-  const d = $('d-date').value, ty = $('d-type').value, key = d + '|' + ty; if (!d || !UI.dpend[key]) return;
+  const d = UI.dutyDate || today(), ty = $('d-type').value, key = d + '|' + ty; if (!UI.dpend[key]) return;
   const r = S.duties.find((x) => x.id === d) || {}, doc = {GD: parse(r.GD, []) || [], DOO: parse(r.DOO, []) || [], DOS: parse(r.DOS, []) || []}; doc[ty] = [...UI.dpend[key]];
   const ok = await write((db) => (doc.GD.length + doc.DOO.length + doc.DOS.length) ? db.doc('data/boreas/duties/' + d).set(doc) : db.doc('data/boreas/duties/' + d).delete(), 'd-msg', 'Saved ' + ty + ' for ' + fmt(d) + '.');
   if (ok) delete UI.dpend[key];
 });
-$('d-list').addEventListener('click', (e) => { const b = e.target.closest('[data-edit]'); if (!b) return; $('d-date').value = b.dataset.edit; $('d-type').value = b.dataset.ty; render(); $('d-pick').scrollIntoView({behavior: 'smooth', block: 'start'}); });
-$('n-add').addEventListener('click', () => { const d = $('n-date'); if (!d.value || !d.validity.valid) return flash('n-msg', false, 'Pick a date.'); write((db) => db.doc('data/boreas/nohadays/' + d.value).set({slot: $('n-slot').value, note: $('n-note').value.slice(0, 60)}), 'n-msg', 'Added.'); });
+$('d-list').addEventListener('click', (e) => { const b = e.target.closest('[data-edit]'); if (!b) return; UI.dutyDate = b.dataset.edit; $('d-date').value = toDMY(b.dataset.edit); $('d-type').value = b.dataset.ty; render(); $('d-pick').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+$('n-add').addEventListener('click', async () => { const v = dmy($('n-date').value); if (!v) return flash('n-msg', false, 'Enter the date as DD/MM/YYYY.'); const ok = await write((db) => db.doc('data/boreas/nohadays/' + v).set({slot: $('n-slot').value, note: $('n-note').value.slice(0, 60)}), 'n-msg', 'Added ' + fmt(v) + '.'); if (ok) { $('n-date').value = ''; $('n-note').value = ''; } });
 $('n-list').addEventListener('click', (e) => { const b = e.target.closest('[data-nhdel]'); if (b) write((db) => db.doc('data/boreas/nohadays/' + b.dataset.nhdel).delete(), 'n-msg', 'Removed.'); });
 
 $('a-unit').addEventListener('change', render);
 ['a-find', 'm-find'].forEach((id) => $(id).addEventListener('input', render));
 /* typing 05122026 shows 05/12/2026; a typed or pasted 5/12/2026 is padded the same way; backspace is left alone */
-['a-from', 'a-to', 'l-date'].forEach((id) => $(id).addEventListener('input', (e) => {
+['a-from', 'a-to', 'o-from', 'o-to', 'l-date', 'd-date', 'n-date', 'p-start', 'm-date', 'c-date'].forEach((id) => $(id).addEventListener('input', (e) => {
   if (e.inputType && e.inputType.startsWith('delete')) return;
   const el = $(id), parts = el.value.replace(/[^\d/]/g, '').split('/');
   let d = ''; parts.forEach((x, i) => { d += (i < 2 && i < parts.length - 1 && x.length === 1) ? '0' + x : x; });
@@ -737,6 +821,8 @@ $('a-unit').addEventListener('change', render);
 }));
 const toDMY = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
 $('l-date').value = toDMY(UI.logDate || today());
+UI.dutyDate = today(); $('d-date').value = toDMY(UI.dutyDate);
+UI.planStart = today(); $('p-start').value = toDMY(UI.planStart);
 function endEdit() {
   UI.absEdit = null; $('a-add').textContent = 'Add'; $('a-cancel').hidden = true; $('a-from').value = ''; $('a-to').value = ''; render();
 }
@@ -779,11 +865,71 @@ $('a-list').addEventListener('click', (e) => {
   }
   const b = e.target.closest('[data-adel]'); if (!b) return; if (UI.absEdit) endEdit(); const pid = b.dataset.adel, rest = items('absences', pid).filter((x, j) => j !== +b.dataset.i);
   write((db) => rest.length ? db.doc('data/boreas/absences/' + pid).set({items: rest}) : db.doc('data/boreas/absences/' + pid).delete(), 'a-msg', 'Removed.'); });
+/* ---------- others: same as offs/leave, with an activity name ---------- */
+$('o-unit').addEventListener('change', render); $('o-find').addEventListener('input', render);
+function endOthEdit() { UI.othEdit = null; $('o-add').textContent = 'Add'; $('o-cancel').hidden = true; $('o-from').value = ''; $('o-to').value = ''; render(); }
+$('o-cancel').addEventListener('click', () => { endOthEdit(); $('o-msg').textContent = ''; });
+$('o-add').addEventListener('click', async () => {
+  const pid = $('o-who').value, fs = $('o-fs').value, ts = $('o-ts').value, an = $('o-name').value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (!pid) return flash('o-msg', false, 'Pick a person from the list.');
+  if (!an) return flash('o-msg', false, 'Name the activity.');
+  const from = dmy($('o-from').value), to = $('o-to').value.trim() ? dmy($('o-to').value) : from;
+  if (!from) return flash('o-msg', false, 'Enter From as DD/MM/YYYY.');
+  if (!to) return flash('o-msg', false, 'Enter To as DD/MM/YYYY, or leave it blank.');
+  if (to + (ts === 'AM' ? 0 : 1) < from + (fs === 'AM' ? 0 : 1)) return flash('o-msg', false, 'To is before From.');
+  const entry = [from, fs, to, ts, an], span = fmt(from) + (to !== from ? ' – ' + fmt(to) : '');
+  const ed = UI.othEdit;
+  if (!ed) {
+    const ok = await write((db) => db.doc('data/boreas/others/' + pid).set({items: items('others', pid).concat([entry])}), 'o-msg', 'Added ' + an + ', ' + span + '.');
+    if (ok) { $('o-from').value = ''; $('o-to').value = ''; }
+    return;
+  }
+  const oldList = items('others', ed.pid);
+  if (JSON.stringify(oldList[ed.i]) !== JSON.stringify(ed.orig)) { endOthEdit(); return flash('o-msg', false, 'That entry changed meanwhile. Find it again and edit.'); }
+  const ok = await write(async (db) => {
+    if (ed.pid === pid) { const l = oldList.slice(); l[ed.i] = entry; await db.doc('data/boreas/others/' + pid).set({items: l}); }
+    else {
+      await db.doc('data/boreas/others/' + pid).set({items: items('others', pid).concat([entry])});
+      const rest = oldList.filter((x, j) => j !== ed.i);
+      await (rest.length ? db.doc('data/boreas/others/' + ed.pid).set({items: rest}) : db.doc('data/boreas/others/' + ed.pid).delete());
+    }
+  }, 'o-msg', 'Updated to ' + an + ', ' + span + '.');
+  if (ok) endOthEdit();
+});
+$('o-list').addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-oedit]');
+  if (ed) {
+    const pid = ed.dataset.oedit, i = +ed.dataset.i, it = items('others', pid)[i], p = byId()[pid]; if (!it || !p) return;
+    UI.othEdit = {pid, i, orig: it};
+    $('o-who').value = pid; $('o-who-q').value = label(p); $('o-name').value = it[4] || '';
+    $('o-from').value = toDMY(it[0]); $('o-fs').value = it[1]; $('o-to').value = toDMY(it[2]); $('o-ts').value = it[3];
+    $('o-add').textContent = 'Save changes'; $('o-cancel').hidden = false; $('o-msg').textContent = '';
+    render(); $('o-who-q').scrollIntoView({behavior: 'smooth', block: 'center'}); return;
+  }
+  const b = e.target.closest('[data-odel]'); if (!b) return; if (UI.othEdit) endOthEdit(); const pid = b.dataset.odel, rest = items('others', pid).filter((x, j) => j !== +b.dataset.i);
+  write((db) => rest.length ? db.doc('data/boreas/others/' + pid).set({items: rest}) : db.doc('data/boreas/others/' + pid).delete(), 'o-msg', 'Removed.');
+});
+/* ---------- HA conducts (admin page): one record per date ---------- */
+function endCdEdit() { UI.cdEdit = null; $('c-add').textContent = 'Add'; $('c-cancel').hidden = true; $('c-date').value = ''; $('c-note').value = ''; render(); }
+$('c-cancel').addEventListener('click', () => { endCdEdit(); $('c-msg').textContent = ''; });
+$('c-add').addEventListener('click', async () => {
+  const d = dmy($('c-date').value); if (!d) return flash('c-msg', false, 'Enter the date as DD/MM/YYYY.');
+  const slot = $('c-slot').value, note = $('c-note').value.trim().replace(/\s+/g, ' ').slice(0, 50), old = UI.cdEdit;
+  const ok = await write(async (db) => { await db.doc('data/boreas/conducts/' + d).set({slot, note}); if (old && old !== d) await db.doc('data/boreas/conducts/' + old).delete(); }, 'c-msg', (old ? 'Updated ' : 'Added ') + fmt(d) + '.');
+  if (ok) endCdEdit();
+});
+$('c-list').addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-cedit]');
+  if (ed) { const r = S.conducts.find((x) => x.id === ed.dataset.cedit); if (!r) return; UI.cdEdit = r.id; $('c-date').value = toDMY(r.id); $('c-slot').value = r.slot; $('c-note').value = r.note || ''; $('c-add').textContent = 'Save changes'; $('c-cancel').hidden = false; $('c-msg').textContent = ''; render(); $('c-date').focus(); return; }
+  const b = e.target.closest('[data-cdel]'); if (!b) return; if (UI.cdEdit) endCdEdit();
+  write((db) => db.doc('data/boreas/conducts/' + b.dataset.cdel).delete(), 'c-msg', 'Removed.');
+});
 $('m-add').addEventListener('click', () => {
-  const pid = $('m-who').value, d = $('m-date'), tm = $('m-time').value.trim();
+  const pid = $('m-who').value, raw = $('m-date').value.trim(), md = raw ? dmy(raw) : '', tm = $('m-time').value.trim();
   if (!pid) return flash('m-msg', false, 'Pick a person from the list.');
-  if (!/^([01][0-9]|2[0-3])[0-5][0-9]$/.test(tm) || (d.value && !d.validity.valid)) return flash('m-msg', false, 'Time as 4 digits, e.g. 0930.');
-  write((db) => db.doc('data/boreas/appts/' + pid).set({items: items('appts', pid).concat([[d.value || '', tm]])}), 'm-msg', 'Added.');
+  if (raw && !md) return flash('m-msg', false, 'Enter the date as DD/MM/YYYY, or leave it blank if TBC.');
+  if (!/^([01][0-9]|2[0-3])[0-5][0-9]$/.test(tm)) return flash('m-msg', false, 'Time as 4 digits, e.g. 0930.');
+  write((db) => db.doc('data/boreas/appts/' + pid).set({items: items('appts', pid).concat([[md, tm]])}), 'm-msg', 'Added' + (md ? ' ' + fmt(md) : ' (date TBC)') + ' · ' + tm + '.').then((ok) => { if (ok) { $('m-date').value = ''; $('m-time').value = ''; } });
 });
 $('m-list').addEventListener('click', (e) => { const b = e.target.closest('[data-mdel]'); if (!b) return; const pid = b.dataset.mdel, rest = items('appts', pid).filter((x, j) => j !== +b.dataset.i);
   write((db) => rest.length ? db.doc('data/boreas/appts/' + pid).set({items: rest}) : db.doc('data/boreas/appts/' + pid).delete(), 'm-msg', 'Removed.'); });
@@ -848,8 +994,8 @@ const listen = (db) => {
       S[k] = snap.docs.filter((d) => d.exists).map((d) => ({id: d.id, ...d.data()}));
       if (k === 'people') { clearTimeout(timer); setConn(snap.empty ? 'NO RECORDS' : 'LIVE', snap.empty ? 'warn' : 'ok'); }
       loaded.add(k); render();
-      if (loaded.has('people') && !S.people.length) { $('headline').textContent = ADMIN ? 'No records yet. Open NR Management and load your data.' : 'No records yet. Ask your admin to load the data.'; if (ADMIN) $('x-imp').hidden = false; }
-    }, (e) => { setConn(e && e.code === 'permission-denied' ? 'NO ACCESS' : 'LINK LOST', 'bad'); if (e && e.code === 'permission-denied') $('headline').textContent = 'This account isn’t allowed to see the records.'; }));
+      if (loaded.has('people') && !S.people.length) { $('hero').style.display = ''; $('headline').textContent = ADMIN ? 'No records yet. Open NR Management and load your data.' : 'No records yet. Ask your admin to load the data.'; if (ADMIN) $('x-imp').hidden = false; }
+    }, (e) => { setConn(e && e.code === 'permission-denied' ? 'NO ACCESS' : 'LINK LOST', 'bad'); if (e && e.code === 'permission-denied') { $('hero').style.display = ''; } if (e && e.code === 'permission-denied') $('headline').textContent = 'This account isn’t allowed to see the records.'; }));
   });
 };
 if (typeof firebase === 'undefined' || typeof FIREBASE_CONFIG === 'undefined' || !FIREBASE_CONFIG.apiKey || /PASTE/.test(FIREBASE_CONFIG.apiKey)) {
@@ -877,7 +1023,7 @@ if (typeof firebase === 'undefined' || typeof FIREBASE_CONFIG === 'undefined' ||
     ADMIN = !!user && (user.email || '').toLowerCase() === ADMIN_EMAIL;
     document.documentElement.classList.toggle('admin', ADMIN);
     $('signout').textContent = ADMIN ? 'Sign out · Admin' : 'Sign out';
-    if (!ADMIN && UI.view === 'roster') show('overview');
+    if (!ADMIN && (UI.view === 'roster' || UI.view === 'conducts')) show('overview');
     $('gate').hidden = !!user; $('signout').hidden = !user;
     if (user) { $('lg-msg').textContent = ''; setConn('CONNECTING', 'warn'); listen(fdb); }
     else { clearTimeout(timer); setConn('SIGNED OUT', 'warn'); Object.keys(S).forEach((k) => { S[k] = []; }); loaded.clear(); setTimeout(() => $('lg-user').focus(), 50); }
