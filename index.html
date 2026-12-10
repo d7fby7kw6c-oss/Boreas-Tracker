@@ -382,7 +382,10 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
 <style>
 .gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 .gate[hidden]{display:none}
-html.viewer .tab:not([data-v=overview]):not([data-v=planner]){display:none!important}
+html.viewer .tab:not([data-v=overview]):not([data-v=planner]):not([data-v=absences]):not([data-v=others]):not([data-v=duties]){display:none!important}
+.ro-hide{display:none!important}
+html.viewer #v-duties .two{grid-template-columns:1fr}
+html.viewer :is([data-aedit],[data-adel],[data-mdel],[data-oedit],[data-odel],[data-edit],[data-nhdel]){display:none!important}
 html.viewer #plan-grid th.dh{cursor:default}
 html.viewer .legend.keys em{display:none}
 html:not(.admin) .tab[data-v=roster],html:not(.admin) .tab[data-v=conducts]{display:none}
@@ -702,10 +705,11 @@ function render() {
 
 /* ---------- navigation ---------- */
 let ADMIN = false;   /* true only when signed in as the admin login */
-let VIEWER = false;  /* true for the view-only login: Overview and Planner only */
+let VIEWER = false;  /* true for the view-only login: can look at Overview, Planner, Offs, Others and Duties, can't add */
+const VIEW_OK = ['overview', 'planner', 'absences', 'others', 'duties'];
 const VIEWS = ['overview', 'planner', 'log', 'absences', 'others', 'duties', 'roster', 'conducts'];
 function show(v) {
-  if (!VIEWS.includes(v) || ((v === 'roster' || v === 'conducts') && !ADMIN) || (VIEWER && v !== 'overview' && v !== 'planner')) v = 'overview';
+  if (!VIEWS.includes(v) || ((v === 'roster' || v === 'conducts') && !ADMIN) || (VIEWER && !VIEW_OK.includes(v))) v = 'overview';
   UI.view = v;
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('on', x === v));
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
@@ -983,7 +987,7 @@ const setConn = (txt, c) => { $('conn').textContent = txt; $('conn').className =
 const timer = setTimeout(() => { if (!loaded.has('people')) setConn('NO LINK', 'bad'); }, 10000);
 const LOGIN_DOMAIN = 'boreas.app';   /* username "boreas" signs in as boreas@boreas.app */
 const ADMIN_EMAIL = 'admin@boreas.app';
-const VIEWER_EMAIL = 'tracker@boreas.app';   /* username "tracker": view only, Overview and Planner */   /* username "admin": sees NR Management and the backup tools */
+const VIEWER_EMAIL = 'tracker@boreas.app';   /* username "tracker": view only, no adding or editing */   /* username "admin": sees NR Management and the backup tools */
 let subs = [];
 /* Firestore refuses a list inside a list (offs/leave and MA entries are lists of lists): store those fields as JSON text; parse() reads both */
 const fsSafe = (d) => { const o = {}; Object.entries(d || {}).forEach(([k, v]) => { o[k] = Array.isArray(v) && v.some(Array.isArray) ? JSON.stringify(v) : v === undefined ? null : v; }); return o; };
@@ -1030,7 +1034,9 @@ if (typeof firebase === 'undefined' || typeof FIREBASE_CONFIG === 'undefined' ||
     document.documentElement.classList.toggle('admin', ADMIN);
     document.documentElement.classList.toggle('viewer', VIEWER);
     $('signout').textContent = ADMIN ? 'Sign out · Admin' : VIEWER ? 'Sign out · View only' : 'Sign out';
-    if ((!ADMIN && (UI.view === 'roster' || UI.view === 'conducts')) || (VIEWER && UI.view !== 'overview' && UI.view !== 'planner')) show('overview');
+    ['a-who-q', 'a-add', 'm-add', 'o-who-q', 'o-add', 'n-add'].forEach((id) => $(id).closest('.row').classList.toggle('ro-hide', VIEWER));
+    $('d-pick').closest('.panel').classList.toggle('ro-hide', VIEWER);
+    if ((!ADMIN && (UI.view === 'roster' || UI.view === 'conducts')) || (VIEWER && !VIEW_OK.includes(UI.view))) show('overview');
     $('gate').hidden = !!user; $('signout').hidden = !user;
     if (user) { $('lg-msg').textContent = ''; setConn('CONNECTING', 'warn'); listen(fdb); }
     else { clearTimeout(timer); setConn('SIGNED OUT', 'warn'); Object.keys(S).forEach((k) => { S[k] = []; }); loaded.clear(); setTimeout(() => $('lg-user').focus(), 50); }
