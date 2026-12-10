@@ -603,7 +603,7 @@ function renderPlanner(st) {
       const rs = reasons(p.id, d, cx), v = (lm[d] || {})[p.id];
       return ['AM', 'PM'].map((s) => {
         const c = [], b = [];
-        if (v === 'D' || (v === 'S' && s === 'AM')) { c.push('ha'); b.push(v); }
+        if (v === 'D' || (v === 'S' && s === 'AM') || (v === 'P' && s === 'PM')) { c.push('ha'); b.push(v === 'D' ? 'D' : 'S'); }
         const ab = rs[s].filter((x) => x === 'Off' || x === 'Leave'), ot = rs[s].filter((x) => x.startsWith('O:')), bl = rs[s].filter((x) => x !== 'Off' && x !== 'Leave' && !x.startsWith('O:'));
         if (ab.length) { c.push('ab'); b.push(ab[0]); }
         if (ot.length && !ab.length) { const a = ot[0].slice(2); c.push('ot'); b.push(a.length > 7 ? a.slice(0, 6) + '…' : a); }
@@ -630,10 +630,10 @@ function renderLog(st) {
   const val = (pid) => (pid in pend ? pend[pid] : (saved[pid] || ''));
   let h = '', cu = null;
   people().filter((p) => !u || p.unit === u).forEach((p) => {
-    if (p.unit !== cu) { cu = p.unit; h += `<tr class="grp"><td colspan="4">${esc(cu)} <button class="btn sm" data-all="${esc(cu)}" data-k="S" style="margin-left:10px">All Single</button> <button class="btn sm" data-all="${esc(cu)}" data-k="">Clear</button></td></tr>`; }
+    if (p.unit !== cu) { cu = p.unit; h += `<tr class="grp"><td colspan="4">${esc(cu)} <button class="btn sm" data-all="${esc(cu)}" data-k="S" style="margin-left:10px">All Single AM</button> <button class="btn sm" data-all="${esc(cu)}" data-k="P">All Single PM</button> <button class="btn sm" data-all="${esc(cu)}" data-k="">Clear</button></td></tr>`; }
     const v = val(p.id), r = sm[p.id], tg = tagsFor(p.id, d, cx);
     if (v === 'D' && !dblOk(p, d)) tg.push('Counts as Single: Double from ' + fmtS(p.dbl));
-    h += `<tr><td>${esc(label(p))}</td><td class="n ${r ? rc(r) : ''}">${r ? esc(stLabel(r)) : ''}</td><td><span class="seg" role="group" aria-label="${esc(label(p))}">${[['', '—'], ['S', 'SINGLE'], ['D', 'DOUBLE']].map(([k, l]) => `<button data-pid="${esc(p.id)}" data-k="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</span></td><td>${chips(tg)}</td></tr>`;
+    h += `<tr><td>${esc(label(p))}</td><td class="n ${r ? rc(r) : ''}">${r ? esc(stLabel(r)) : ''}</td><td><span class="seg" role="group" aria-label="${esc(label(p))}">${[['', '—'], ['S', 'SINGLE AM'], ['P', 'SINGLE PM'], ['D', 'DOUBLE']].map(([k, l]) => `<button data-pid="${esc(p.id)}" data-k="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</span></td><td>${chips(tg)}</td></tr>`;
   });
   $('log-body').innerHTML = h;
 }
