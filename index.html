@@ -44,7 +44,7 @@ tr.grp td{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--gold);tex
 .chip.i{border-color:var(--line);color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>try{if(localStorage.getItem("boreas-mode")==="light")document.documentElement.dataset.mode="light"}catch(e){}</script>
+<script>/* light by default; "dark" only if this device chose it */document.documentElement.dataset.mode="light";try{if(localStorage.getItem("boreas-theme")==="dark")delete document.documentElement.dataset.mode}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -175,7 +175,7 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
     <div class="ph"><h3>Everyone</h3>
       <div class="row"><select id="f-status" aria-label="Unit"><option value="">Whole company</option><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></div>
     </div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Status</th><th>Current until</th><th>Next HA by</th><th>Last HA</th><th>HA Maintenance Forecast</th><th>Today</th></tr></thead><tbody id="status-body"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Status</th><th>Current until</th><th>Next HA by</th><th>Last HA</th><th>Predicted HA Currency</th><th>Today</th></tr></thead><tbody id="status-body"></tbody></table></div>
     <p class="note" style="padding:10px 14px">Next HA by: 1 HA = one more HA by this date resets the 14 days. 2 HA = two HA within 7 days (or a Double, if eligible) by this date, which is their last day current.</p>
   </div>
 </section>
@@ -724,9 +724,9 @@ document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () 
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 
 /* ---------- light / dark ---------- */
-const setMode = (m) => { if (m === 'light') document.documentElement.dataset.mode = 'light'; else delete document.documentElement.dataset.mode; $('mode-l').textContent = m === 'light' ? 'LIGHT' : 'DARK'; $('mode').setAttribute('aria-pressed', String(m === 'light')); try { localStorage.setItem('boreas-mode', m); } catch {} };
+const setMode = (m) => { if (m === 'light') document.documentElement.dataset.mode = 'light'; else delete document.documentElement.dataset.mode; $('mode-l').textContent = m === 'light' ? 'LIGHT' : 'DARK'; $('mode').setAttribute('aria-pressed', String(m === 'light')); };
 setMode(document.documentElement.dataset.mode === 'light' ? 'light' : 'dark');
-$('mode').addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'light' ? 'dark' : 'light'));
+$('mode').addEventListener('click', () => { const m = document.documentElement.dataset.mode === 'light' ? 'dark' : 'light'; setMode(m); try { localStorage.setItem('boreas-theme', m); } catch {} });
 
 /* ---------- clock ---------- */
 const tickClock = () => { $('clock').textContent = new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false}).format(new Date()); };
