@@ -176,7 +176,7 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
       <div class="row"><select id="f-status" aria-label="Unit"><option value="">Whole company</option><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></div>
     </div>
     <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Status</th><th>Current until</th><th>Next HA by</th><th>Last HA</th><th>HA Maintenance Forecast</th><th>Today</th></tr></thead><tbody id="status-body"></tbody></table></div>
-    <p class="note" style="padding:10px 14px">Next HA by: one more HA by this date resets the 14 days. After it passes they need 2 HA within the pairing window (or a Double, if eligible) before "Current until".</p>
+    <p class="note" style="padding:10px 14px">Next HA by: 1 HA = one more HA by this date resets the 14 days. 2 HA = two HA within 7 days (or a Double, if eligible) by this date, which is their last day current.</p>
   </div>
 </section>
 
@@ -191,6 +191,9 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
 .grid .ha{background:rgba(94,234,212,.22);color:var(--ok);font-weight:700}
 .grid .ab{color:var(--bad)}.grid .bl{color:var(--warn)}.grid .ot{color:var(--oth)}
 .grid .ex{box-shadow:inset 0 0 0 2px var(--bad)}
+.grid td[data-need]{position:relative}
+.grid td[data-need]::after{content:attr(data-need);position:absolute;top:-1px;right:-1px;min-width:15px;height:15px;padding:0 3px;border-radius:0 0 0 6px;background:var(--bad);color:#fff;font:700 10px/15px var(--mono);text-align:center;letter-spacing:0}
+.need1{color:var(--cyan)}.need2{color:var(--urg)}
 .grid tr.u td{color:var(--gold);letter-spacing:.14em;text-align:left;background:var(--cellbg)}
 /* planner: own scroll box so the date rows stay pinned while scrolling names */
 #plan-grid{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;padding-bottom:0!important;margin-bottom:16px}
@@ -214,7 +217,7 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
       <label class="f">Days<select id="p-days"><option>7</option><option selected>14</option><option>21</option></select></label>
       <label class="f">Show<select id="p-unit"><option value="">Whole company</option><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></label>
     </div>
-    <div class="legend keys" style="border:0;padding-top:0"><span><b class="ok">HA logged</b></span><span><b class="bad">Off · Leave</b>away</span><span><b class="warn">MA</b>appointment</span><span><b class="oth">Course</b>other activity</span><span><b class="warn">DOO · DOS</b>on duty</span><span><b class="warn">xGD · xDOO</b>morning after duty</span><span><b class="gold">◆</b>HA conduct</span><span><i class="sw sh"></i>weekend / no-HA</span><span><i class="sw rb"></i>last day current</span><em>Click a date to log HA</em></div>
+    <div class="legend keys" style="border:0;padding-top:0"><span><b class="ok">HA logged</b></span><span><b class="bad">Off · Leave</b>away</span><span><b class="warn">MA</b>appointment</span><span><b class="oth">Course</b>other activity</span><span><b class="warn">DOO · DOS</b>on duty</span><span><b class="warn">xGD · xDOO</b>morning after duty</span><span><b class="gold">◆</b>HA conduct</span><span><i class="sw sh"></i>weekend / no-HA</span><span><i class="sw rb"></i><b class="bad">1 / 2</b>last day current · HA still needed</span><em>Click a date to log HA</em></div>
     <div class="scroll" id="plan-grid" style="padding:0 14px 16px"></div>
   </div>
 </section>
@@ -575,7 +578,7 @@ function renderOverview(st) {
   const f = $('f-status').value;
   $('status-body').innerHTML = UNITS.filter((u) => !f || u === f).map((u) => {
     const rs = st.filter((r) => r.unit === u); if (!rs.length) return '';
-    return `<tr class="grp"><td colspan="7">${esc(u)}</td></tr>` + rs.map((r) => `<tr><td>${esc(r.name)}</td><td class="n ${rc(r)}"><span class="dot"></span>${esc(stLabel(r))}</td><td class="n">${r.until ? esc(fmt(r.until)) : esc(r.since ? 'since ' + fmtS(r.since) : '')}</td><td class="n">${r.nextBy ? esc(fmt(r.nextBy)) : (r.until ? '<span class="warn">2 HA needed</span>' : '')}</td><td class="n">${esc(fmtS(r.last))}</td><td class="n">${esc(r.projected)}</td><td>${chips(tagsFor(r.id, t, cx))}</td></tr>`).join('');
+    return `<tr class="grp"><td colspan="7">${esc(u)}</td></tr>` + rs.map((r) => `<tr><td>${esc(r.name)}</td><td class="n ${rc(r)}"><span class="dot"></span>${esc(stLabel(r))}</td><td class="n">${r.until ? esc(fmt(r.until)) : esc(r.since ? 'since ' + fmtS(r.since) : '')}</td><td class="n">${r.nextBy ? `<b class="need1">1 HA</b> · ${esc(fmt(r.nextBy))}` : (r.until ? `<b class="need2">2 HA</b> · ${esc(fmt(r.until))}` : '')}</td><td class="n">${esc(fmtS(r.last))}</td><td class="n">${esc(r.projected)}</td><td>${chips(tagsFor(r.id, t, cx))}</td></tr>`).join('');
   }).join('');
   const tick = [];
   al.filter((r) => r.status === 'Expiring').forEach((r) => tick.push(`<span>EXPIRING <b>${esc(r.name)}</b> ${esc(fmt(r.until).toUpperCase())}</span>`));
@@ -612,10 +615,11 @@ function renderPlanner(st) {
         if (off(d, s)) c.push('x');
         if (i % 2) c.push('alt');
         if (s === 'PM') c.push('pm');
-        if (r.until === d && s === 'PM') c.push('ex');
+        let need = '';
+        if (r.until === d && s === 'PM') { c.push('ex'); need = r.nextBy ? '1' : '2'; }
         if (cdOn(d, s)) c.push('cdc');
-        const why = rs[s].map((x) => x.startsWith('O:') ? x.slice(2) : x).join(', ');
-        return `<td class="${c.join(' ')}"${why ? ` aria-label="${esc(why)}" title="${esc(why)}"` : ''}>${esc(b.join(' '))}</td>`;
+        const why = rs[s].map((x) => x.startsWith('O:') ? x.slice(2) : x).concat(need ? [`Last day current: ${need} HA needed${need === '1' ? ' by ' + fmt(r.nextBy) : ''}`] : []).join(', ');
+        return `<td class="${c.join(' ')}"${need ? ` data-need="${need}"` : ''}${why ? ` aria-label="${esc(why)}" title="${esc(why)}"` : ''}>${esc(b.join(' '))}</td>`;
       }).join('');
     }).join('') + '</tr>';
   });
