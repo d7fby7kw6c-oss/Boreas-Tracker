@@ -87,6 +87,7 @@ tr.grp td{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--gold);tex
     <button class="tab" role="tab" data-v="overview">Overview</button>
     <button class="tab" role="tab" data-v="planner">Planner</button>
     <button class="tab" role="tab" data-v="log">Log HA</button>
+    <button class="tab" role="tab" data-v="history">History</button>
     <button class="tab" role="tab" data-v="absences">Offs · Leave · MA</button>
     <button class="tab" role="tab" data-v="others">Others</button>
     <button class="tab" role="tab" data-v="duties">Duties</button>
@@ -229,6 +230,16 @@ main{padding:18px max(3vw,14px) 80px;max-width:1600px;margin:0 auto}
 .seg button[aria-pressed=true]{background:var(--ok);color:var(--onink)}
 .seg button[data-k=D][aria-pressed=true]{background:var(--gold)}
 </style>
+<section class="view" id="v-history" aria-label="History">
+  <div class="panel">
+    <div class="ph"><h3>History · last 30 days</h3><span class="tag m" id="h-range"></span></div>
+    <div class="row" style="padding:12px 14px">
+      <label class="f">Show<select id="h-unit"><option value="">Whole company</option><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></label>
+    </div>
+    <div class="scroll" id="hist-grid" style="padding:0;margin:0 14px 16px"></div>
+  </div>
+</section>
+<style>#hist-grid{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;padding-bottom:0!important;margin-bottom:16px}</style>
 <section class="view" id="v-log" aria-label="Log HA">
   <div class="panel">
     <div class="ph"><h3>Log HA</h3><span class="tag g" id="log-mode">—</span></div>
@@ -348,9 +359,28 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
 </section>
 
 <section class="view" id="v-roster" aria-label="NR Management">
+  <div class="panel" style="margin-bottom:16px">
+    <style>#np-dfrom-l[hidden],#roster-body [data-dbld][hidden]{display:none}</style>
+    <div class="ph"><h3>Add personnel</h3><span class="tag m">ADDED TO THE END OF THEIR UNIT</span></div>
+    <div class="row" style="padding:12px 14px">
+      <label class="f">Rank<input type="text" id="np-rank" list="np-ranks" maxlength="6" autocomplete="off" placeholder="e.g. LCP" style="width:6em;text-transform:uppercase"></label>
+      <datalist id="np-ranks"><option value="PTE"><option value="LCP"><option value="CPL"><option value="CFC"><option value="3SG"><option value="2SG"><option value="1SG"><option value="SSG"><option value="MSG"><option value="3WO"><option value="2WO"><option value="1WO"><option value="2LT"><option value="LTA"><option value="CPT"><option value="MAJ"></datalist>
+      <label class="f" style="flex:1 1 240px">Name<input type="text" id="np-name" autocomplete="off" placeholder="Full name" style="width:100%;text-transform:uppercase"></label>
+      <label class="f">Unit<select id="np-unit"><option>Coy HQ</option><option>Platoon 1</option><option>Platoon 2</option><option>Platoon 3</option></select></label>
+    </div>
+    <div class="row" style="padding:0 14px 12px">
+      <label class="f">Last HA (optional)<input type="text" id="np-last" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
+      <label class="f">Current until<input type="text" id="np-until" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
+      <label class="f">Double HA<select id="np-dbl"><option value="yes">Eligible</option><option value="from">Eligible from a date</option><option value="no">Not eligible</option></select></label>
+      <label class="f" id="np-dfrom-l" hidden>Eligible from<input type="text" id="np-dfrom" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" style="width:9.5em"></label>
+      <button class="btn pri" id="np-add" type="button">Add</button>
+      <span class="msg" id="np-msg" role="status"></span>
+    </div>
+    <p class="note" style="padding:0 14px 12px">Current until blank: 14 days after Last HA. Both blank: shown as lapsed, needs HA Refresher.</p>
+  </div>
   <div class="panel">
     <div class="ph"><h3>NR Management</h3><span class="tag m">STARTS FROM TRACKR, 3 DEC 2026</span></div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Unit</th><th>trackr on 3 Dec</th><th>Not rebuilding</th></tr></thead><tbody id="roster-body"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Unit</th><th>trackr on 3 Dec</th><th>Double HA</th><th>Not rebuilding</th><th></th></tr></thead><tbody id="roster-body"></tbody></table></div>
     <span class="msg" id="ro-msg" role="status" style="display:block;padding:8px 14px"></span>
   </div>
   <div class="panel" id="x-panel" style="margin-top:16px">
@@ -385,7 +415,7 @@ div.f{display:flex;flex-direction:column;gap:4px;font:500 11px/1.2 var(--mono);l
 <style>
 .gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 .gate[hidden]{display:none}
-html.viewer .tab:not([data-v=overview]):not([data-v=planner]):not([data-v=absences]):not([data-v=others]):not([data-v=duties]){display:none!important}
+html.viewer .tab:not([data-v=overview]):not([data-v=planner]):not([data-v=history]):not([data-v=absences]):not([data-v=others]):not([data-v=duties]){display:none!important}
 .ro-hide{display:none!important}
 html.viewer #v-duties .two{grid-template-columns:1fr}
 html.viewer :is([data-aedit],[data-adel],[data-mdel],[data-oedit],[data-odel],[data-edit],[data-nhdel]){display:none!important}
@@ -450,13 +480,14 @@ const byId = () => Object.fromEntries(people().map((p) => [p.id, p]));
 const logMap = () => { const m = {}; S.halog.forEach((r) => { m[r.id] = parse(r.e, {}) || {}; }); return m; };
 /* Pairing rule fixed to trackr's: both HA inside one 7-day window (at most 6 days apart). The old switch's value stays stored in settings/main. */
 const gap = () => 6;
+const NEVER = '9999-12-31';
 const dblOk = (p, d) => !p.dbl || d >= p.dbl;
 
 function currency(p, lm, g, upto) {
   if (!p.baseExp) return {lapsed: true, since: p.lapsedSince || '', until: null, last: null};
   const days = []; for (const d in lm) { const v = lm[d][p.id]; if (v) days.push([d, v]); }
   days.sort((a, b) => a[0] < b[0] ? -1 : 1);
-  let exp = p.baseExp, last = null;
+  let exp = p.baseExp, last = p.lastHA || null;
   for (const [d, v] of days) {
     if (d > upto) break;
     if (d <= p.base) { last = d; continue; }
@@ -590,14 +621,27 @@ function renderOverview(st) {
   $('tick').innerHTML = tick.length ? tick.join('') : '<span>ALL QUIET · NO EXPIRIES, DUTIES OR MAs FLAGGED</span>';
 }
 function renderPlanner(st) {
-  const cx = ctx(), lm = logMap(), t = today();
-  const start = UI.planStart || t, n = +$('p-days').value, u = $('p-unit').value;
+  const t = today(), start = UI.planStart || t, n = +$('p-days').value, u = $('p-unit').value;
   const days = Array.from({length: n}, (_, i) => add(start, i));
+  $('plan-grid').innerHTML = gridHTML(st, days, u, false);
+  const r1 = $('plan-grid').querySelector('thead tr'); if (r1) $('plan-grid').style.setProperty('--h1', r1.getBoundingClientRect().height + 'px');
+}
+function renderHistory(st) {
+  const t = today(), days = Array.from({length: 30}, (_, i) => add(t, i - 29)), u = $('h-unit').value, g = $('hist-grid');
+  $('h-range').textContent = (fmt(days[0]) + ' – ' + fmt(t)).toUpperCase();
+  const keep = g.scrollLeft, atEnd = !g.dataset.shown || g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  g.innerHTML = gridHTML(st, days, u, true);
+  const r1 = g.querySelector('thead tr'); if (r1) g.style.setProperty('--h1', r1.getBoundingClientRect().height + 'px');
+  g.scrollLeft = atEnd ? g.scrollWidth : keep; g.dataset.shown = '1';
+}
+/* hist: past days, read only: no clickable dates, no last-day box */
+function gridHTML(st, days, u, hist) {
+  const cx = ctx(), lm = logMap(), t = today(), n = days.length;
   const sm = Object.fromEntries(st.map((r) => [r.id, r]));
   const off = (d, s) => closed(d, s, cx) || dow(d) === 6 || (dow(d) === 0 && s === 'AM');
   const cdOn = (d, s) => { const c = cx.cd[d]; return !!c && (c.slot === 'FULL' || c.slot === s); };
   const cdTxt = (d) => { const c = cx.cd[d]; return c ? 'HA conduct ' + (c.slot === 'FULL' ? 'AM + PM' : c.slot) + (c.note ? ': ' + c.note : '') : ''; };
-  let h = '<table class="grid"><thead><tr><th class="nm" rowspan="2">NAME</th>' + days.map((d, i) => `<th colspan="2" class="dh pm${i % 2 ? ' alt' : ''}${d === t ? ' today' : ''}${cx.cd[d] ? ' cd' : ''}" tabindex="0" role="button" data-go="${d}" aria-label="Log HA for ${esc(fmt(d))}${cx.cd[d] ? ', ' + esc(cdTxt(d)) : ''}"${cx.cd[d] ? ` title="${esc(cdTxt(d))}"` : ''}>${cx.cd[d] ? '◆ ' : ''}${esc(fmt(d).toUpperCase())}</th>`).join('') + '</tr><tr>' + days.map((d, i) => ['AM', 'PM'].map((s) => `<th class="${[off(d, s) ? 'x' : '', i % 2 ? 'alt' : '', s === 'PM' ? 'pm' : '', cdOn(d, s) ? 'cds' : ''].join(' ').trim()}">${s}${cdOn(d, s) ? ' ◆' : ''}</th>`).join('')).join('') + '</tr></thead><tbody>';
+  let h = '<table class="grid"><thead><tr><th class="nm" rowspan="2">NAME</th>' + days.map((d, i) => `<th colspan="2" class="dh pm${i % 2 ? ' alt' : ''}${d === t ? ' today' : ''}${cx.cd[d] ? ' cd' : ''}"${hist ? '' : ` tabindex="0" role="button" data-go="${d}"`} aria-label="${hist ? '' : 'Log HA for '}${esc(fmt(d))}${cx.cd[d] ? ', ' + esc(cdTxt(d)) : ''}"${cx.cd[d] ? ` title="${esc(cdTxt(d))}"` : ''}>${cx.cd[d] ? '◆ ' : ''}${esc(fmt(d).toUpperCase())}</th>`).join('') + '</tr><tr>' + days.map((d, i) => ['AM', 'PM'].map((s) => `<th class="${[off(d, s) ? 'x' : '', i % 2 ? 'alt' : '', s === 'PM' ? 'pm' : '', cdOn(d, s) ? 'cds' : ''].join(' ').trim()}">${s}${cdOn(d, s) ? ' ◆' : ''}</th>`).join('')).join('') + '</tr></thead><tbody>';
   let cu = null;
   people().filter((p) => !u || p.unit === u).forEach((p) => {
     if (p.unit !== cu) { cu = p.unit; h += `<tr class="u"><td class="nm">${esc(cu.toUpperCase())}</td><td colspan="${n * 2}"></td></tr>`; }
@@ -616,15 +660,14 @@ function renderPlanner(st) {
         if (i % 2) c.push('alt');
         if (s === 'PM') c.push('pm');
         let need = '';
-        if (r.until === d && s === 'PM') { c.push('ex'); need = r.nextBy ? '1' : '2'; }
+        if (!hist && r.until === d && s === 'PM') { c.push('ex'); need = r.nextBy ? '1' : '2'; }
         if (cdOn(d, s)) c.push('cdc');
         const why = rs[s].map((x) => x.startsWith('O:') ? x.slice(2) : x).concat(need ? [`Last day current: ${need} HA needed${need === '1' ? ' by ' + fmt(r.nextBy) : ''}`] : []).join(', ');
         return `<td class="${c.join(' ')}"${need ? ` data-need="${need}"` : ''}${why ? ` aria-label="${esc(why)}" title="${esc(why)}"` : ''}>${esc(b.join(' '))}</td>`;
       }).join('');
     }).join('') + '</tr>';
   });
-  $('plan-grid').innerHTML = h + '</tbody></table>';
-  const r1 = $('plan-grid').querySelector('thead tr'); if (r1) $('plan-grid').style.setProperty('--h1', r1.getBoundingClientRect().height + 'px');
+  return h + '</tbody></table>';
 }
 function renderLog(st) {
   const cx = ctx(), d = UI.logDate || today(), lm = logMap(), saved = lm[d] || {}, pend = UI.pending[d] || (UI.pending[d] = {});
@@ -636,7 +679,7 @@ function renderLog(st) {
   people().filter((p) => !u || p.unit === u).forEach((p) => {
     if (p.unit !== cu) { cu = p.unit; h += `<tr class="grp"><td colspan="4">${esc(cu)} <button class="btn sm" data-all="${esc(cu)}" data-k="S" style="margin-left:10px">All Single AM</button> <button class="btn sm" data-all="${esc(cu)}" data-k="P">All Single PM</button> <button class="btn sm" data-all="${esc(cu)}" data-k="">Clear</button></td></tr>`; }
     const v = val(p.id), r = sm[p.id], tg = tagsFor(p.id, d, cx);
-    if (v === 'D' && !dblOk(p, d)) tg.push('Counts as Single: Double from ' + fmtS(p.dbl));
+    if (v === 'D' && !dblOk(p, d)) tg.push(p.dbl >= NEVER ? 'Counts as Single: not eligible for Double' : 'Counts as Single: Double from ' + fmtS(p.dbl));
     h += `<tr><td>${esc(label(p))}</td><td class="n ${r ? rc(r) : ''}">${r ? esc(stLabel(r)) : ''}</td><td><span class="seg" role="group" aria-label="${esc(label(p))}">${[['', '—'], ['S', 'SINGLE AM'], ['P', 'SINGLE PM'], ['D', 'DOUBLE']].map(([k, l]) => `<button data-pid="${esc(p.id)}" data-k="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</span></td><td>${chips(tg)}</td></tr>`;
   });
   $('log-body').innerHTML = h;
@@ -688,10 +731,15 @@ function renderConducts() {
   const t = today(), l = S.conducts.filter((r) => r.id >= t).sort((a, b) => a.id < b.id ? -1 : 1);
   $('c-list').innerHTML = l.length ? l.map((r) => `<tr${UI.cdEdit === r.id ? ' style="outline:1px solid var(--gold);outline-offset:-1px"' : ''}><td class="n gold">◆ ${esc(fmt(r.id))}</td><td class="n">${r.slot === 'FULL' ? 'AM + PM' : esc(r.slot)}</td><td>${esc(r.note || '')}</td><td style="white-space:nowrap"><button class="btn sm" data-cedit="${esc(r.id)}">Edit</button> <button class="btn sm" data-cdel="${esc(r.id)}">Remove</button></td></tr>`).join('') : '<tr><td class="note">No conducts from today on.</td></tr>';
 }
+const dblCell = (p) => {
+  const t = today(), st = p.dbl >= NEVER ? 'no' : p.dbl && p.dbl > t ? 'from' : 'yes';
+  return `<select data-dbls="${esc(p.id)}" aria-label="Double HA, ${esc(label(p))}" style="min-height:32px;padding:2px 6px"><option value="yes"${st === 'yes' ? ' selected' : ''}>Eligible</option><option value="from"${st === 'from' ? ' selected' : ''}>Eligible from</option><option value="no"${st === 'no' ? ' selected' : ''}>Not eligible</option></select>` +
+    ` <input type="text" data-dbld="${esc(p.id)}" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" value="${st === 'from' ? toDMY(p.dbl) : ''}"${st === 'from' ? '' : ' hidden'} aria-label="Double from, ${esc(label(p))}" style="width:8.5em;min-height:32px;padding:2px 6px">`;
+};
 function renderRoster() {
   const g = String(gap());
   document.querySelectorAll('input[name=pair]').forEach((r) => { r.checked = r.value === g; });
-  $('roster-body').innerHTML = people().map((p) => `<tr><td>${esc(label(p))}</td><td class="n">${esc(p.unit)}</td><td class="n">${p.baseExp ? 'Current until ' + esc(fmtS(p.baseExp)) : '<span class="bad">Lapsed since ' + esc(fmtS(p.lapsedSince)) + '</span>'}</td><td><input type="checkbox" data-nr="${esc(p.id)}" ${p.nr ? 'checked' : ''} style="min-height:20px;width:20px;accent-color:#5eead4" aria-label="Not rebuilding, ${esc(label(p))}"></td></tr>`).join('');
+  $('roster-body').innerHTML = people().map((p) => `<tr><td>${esc(label(p))}</td><td class="n">${esc(p.unit)}</td><td class="n">${p.baseExp ? 'Current until ' + esc(fmtS(p.baseExp)) : '<span class="bad">Lapsed since ' + esc(fmtS(p.lapsedSince)) + '</span>'}</td><td style="white-space:nowrap">${dblCell(p)}</td><td><input type="checkbox" data-nr="${esc(p.id)}" ${p.nr ? 'checked' : ''} style="min-height:20px;width:20px;accent-color:#5eead4" aria-label="Not rebuilding, ${esc(label(p))}"></td><td style="white-space:nowrap;text-align:right"><button class="btn sm" type="button" data-prm="${esc(p.id)}" aria-label="Remove ${esc(label(p))}">Remove</button></td></tr>`).join('');
 }
 function render() {
   if (!loaded.has('people')) return;
@@ -700,6 +748,7 @@ function render() {
   renderOverview(st);
   if (UI.view === 'planner') renderPlanner(st);
   if (UI.view === 'log') renderLog(st);
+  if (UI.view === 'history') renderHistory(st);
   if (UI.view === 'duties') renderDuties();
   if (UI.view === 'absences') renderAbsences();
   if (UI.view === 'others') renderOthers();
@@ -710,8 +759,8 @@ function render() {
 /* ---------- navigation ---------- */
 let ADMIN = false;   /* true only when signed in as the admin login */
 let VIEWER = false;  /* true for the view-only login: can look at Overview, Planner, Offs, Others and Duties, can't add */
-const VIEW_OK = ['overview', 'planner', 'absences', 'others', 'duties'];
-const VIEWS = ['overview', 'planner', 'log', 'absences', 'others', 'duties', 'roster', 'conducts'];
+const VIEW_OK = ['overview', 'planner', 'history', 'absences', 'others', 'duties'];
+const VIEWS = ['overview', 'planner', 'log', 'history', 'absences', 'others', 'duties', 'roster', 'conducts'];
 function show(v) {
   if (!VIEWS.includes(v) || ((v === 'roster' || v === 'conducts') && !ADMIN) || (VIEWER && !VIEW_OK.includes(v))) v = 'overview';
   UI.view = v;
@@ -783,7 +832,7 @@ const items = (coll, pid) => { const r = S[coll].find((x) => x.id === pid); retu
 
 document.querySelectorAll('[data-ru]').forEach((b) => b.addEventListener('click', () => { UI.ru = b.dataset.ru; document.querySelectorAll('[data-ru]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
 $('f-status').addEventListener('change', render);
-['p-days', 'p-unit'].forEach((id) => $(id).addEventListener('change', render));
+['p-days', 'p-unit', 'h-unit'].forEach((id) => $(id).addEventListener('change', render));
 $('p-start').addEventListener('input', () => { const v = dmy($('p-start').value); if (v && v !== UI.planStart) { UI.planStart = v; render(); } });
 $('p-start').addEventListener('blur', () => { $('p-start').value = toDMY(UI.planStart || today()); });
 $('plan-grid').addEventListener('click', (e) => { const th = e.target.closest('[data-go]'); if (!th || VIEWER) return; UI.logDate = th.dataset.go; $('l-date').value = toDMY(th.dataset.go); show('log'); });
@@ -947,9 +996,59 @@ $('m-list').addEventListener('click', (e) => { const b = e.target.closest('[data
   write((db) => rest.length ? db.doc('data/boreas/appts/' + pid).set({items: rest}) : db.doc('data/boreas/appts/' + pid).delete(), 'm-msg', 'Removed.'); });
 
 document.querySelectorAll('input[name=pair]').forEach((r) => r.addEventListener('change', () => write((db) => db.doc('data/boreas/settings/main').set({pairGap: +r.value}), 'r-msg', 'Rule saved.')));
+['np-last', 'np-until', 'np-dfrom'].forEach((x) => $(x).addEventListener('blur', () => { const v = dmy($(x).value); if (v) $(x).value = toDMY(v); }));
+$('np-dbl').addEventListener('change', () => { $('np-dfrom-l').hidden = $('np-dbl').value !== 'from'; });
+$('np-add').addEventListener('click', async () => {
+  const rank = $('np-rank').value.trim().toUpperCase(), name = $('np-name').value.trim().replace(/\s+/g, ' ').toUpperCase(), unit = $('np-unit').value;
+  if (!rank) return flash('np-msg', false, 'Enter a rank.');
+  if (!name) return flash('np-msg', false, 'Enter a name.');
+  if (people().some((p) => p.name === name)) return flash('np-msg', false, name + ' is already on the list.');
+  const lt = $('np-last').value.trim(), ut = $('np-until').value.trim(), ft = $('np-dfrom').value.trim();
+  const last = lt ? dmy(lt) : '', until0 = ut ? dmy(ut) : '';
+  if ((lt && !last) || (ut && !until0)) return flash('np-msg', false, 'Enter dates as DD/MM/YYYY.');
+  const until = until0 || (last ? add(last, 14) : '');
+  if (last && until && until < last) return flash('np-msg', false, 'Current until must be after the last HA.');
+  let dbl = '';
+  if ($('np-dbl').value === 'no') dbl = NEVER;
+  if ($('np-dbl').value === 'from') { dbl = dmy(ft); if (!dbl) return flash('np-msg', false, 'Enter the eligible from date as DD/MM/YYYY.'); }
+  const t = today(), inUnit = people().filter((p) => p.unit === unit);
+  const order = inUnit.length ? Math.max(...inUnit.map((p) => p.order)) + 0.001 : (UNITS.indexOf(unit) + 1) * 1000;
+  let id; do { id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); } while (byId()[id]);
+  const doc = {rank, name, unit, order, base: last || '', baseExp: until || null, dbl, nr: false, added: t};
+  if (last) doc.lastHA = last;
+  if (!until) doc.lapsedSince = t;
+  const ok = await write((db) => db.doc('data/boreas/people/' + id).set(doc), 'np-msg', 'Added ' + rank + ' ' + name + ' to ' + unit + '.');
+  if (ok) { ['np-rank', 'np-name', 'np-last', 'np-until', 'np-dfrom'].forEach((x) => { $(x).value = ''; }); $('np-dbl').value = 'yes'; $('np-dfrom-l').hidden = true; }
+});
+$('roster-body').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-prm]'); if (!b) return;
+  const id = b.dataset.prm, p = byId()[id]; if (!p) return;
+  if (!b.classList.contains('arm')) {
+    document.querySelectorAll('[data-prm].arm').forEach((x) => { x.classList.remove('arm'); x.textContent = 'Remove'; x.style.cssText = ''; });
+    b.classList.add('arm'); b.textContent = 'Confirm remove'; b.style.cssText = 'border-color:var(--bad);color:var(--bad)';
+    flash('ro-msg', false, 'Remove ' + label(p) + '? This takes them off every page, with their offs, leave, MA and other activities. Click Confirm remove to go ahead.');
+    setTimeout(() => { if (b.isConnected && b.classList.contains('arm')) { b.classList.remove('arm'); b.textContent = 'Remove'; b.style.cssText = ''; } }, 6000);
+    return;
+  }
+  b.disabled = true;
+  write(async (db) => {
+    await Promise.all(['absences', 'appts', 'others'].filter((c) => S[c].some((r) => r.id === id)).map((c) => db.doc('data/boreas/' + c + '/' + id).delete()));
+    await db.doc('data/boreas/people/' + id).delete();
+  }, 'ro-msg', 'Removed ' + label(p) + '.');
+});
 $('roster-body').addEventListener('change', (e) => {
-  const di = e.target.closest('[data-dbl]'), nr = e.target.closest('[data-nr]');
-  if (di) { if (di.value && !di.validity.valid) return; write((db) => db.doc('data/boreas/people/' + di.dataset.dbl).update({dbl: di.value || ''}), 'ro-msg', 'Saved.'); }
+  const ds = e.target.closest('[data-dbls]'), dd = e.target.closest('[data-dbld]'), nr = e.target.closest('[data-nr]');
+  const nm = (id) => label(byId()[id] || {rank: '', name: ''}).trim();
+  if (ds) {
+    const id = ds.dataset.dbls, box = ds.parentNode.querySelector('[data-dbld]');
+    if (ds.value === 'from') { box.hidden = false; box.focus(); return flash('ro-msg', true, 'Enter the date ' + nm(id) + ' becomes eligible for Double, as DD/MM/YYYY.'); }
+    box.hidden = true;
+    write((db) => db.doc('data/boreas/people/' + id).update({dbl: ds.value === 'no' ? NEVER : ''}), 'ro-msg', 'Saved: ' + nm(id) + (ds.value === 'no' ? ' not eligible for Double.' : ' eligible for Double.'));
+  }
+  if (dd) {
+    const v = dmy(dd.value); if (!v) return flash('ro-msg', false, 'Enter the date as DD/MM/YYYY.');
+    write((db) => db.doc('data/boreas/people/' + dd.dataset.dbld).update({dbl: v}), 'ro-msg', 'Saved: ' + nm(dd.dataset.dbld) + ' eligible for Double from ' + fmt(v) + '.');
+  }
   if (nr) write((db) => db.doc('data/boreas/people/' + nr.dataset.nr).update({nr: nr.checked}), 'ro-msg', 'Saved.');
 });
 
